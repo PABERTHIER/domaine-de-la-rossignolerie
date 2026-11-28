@@ -11,7 +11,7 @@
       <NuxtLink
         class="site-header__brand"
         :to="localePath({ name: 'index' })"
-        :title="t('components.header.back_home')"
+        :data-tooltip="t('components.header.back_home')"
         :aria-label="t('app.logo_alt')">
         <Logo loading="eager" />
         <span class="site-header__name">{{ siteName }}</span>

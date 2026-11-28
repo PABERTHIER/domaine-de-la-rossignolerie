@@ -22,6 +22,7 @@
         :key="journey.path"
         class="home-page__journey"
         :class="{ 'home-page__journey--wine': journey.image === 'home-wine' }"
+        :data-tooltip="t(journey.label)"
         :to="localePath(journey.path)">
         <span class="home-page__journey-frame">
           <Image

@@ -18,6 +18,7 @@
         <div class="photo-viewer__backdrop" aria-hidden="true" />
         <div
           class="photo-viewer__panel"
+          data-tooltip-boundary
           :style="{ '--viewer-header-height': `${headerHeight}px` }">
           <header ref="headerRef" class="photo-viewer__header">
             <h2 :id="titleId" class="photo-viewer__title">
@@ -28,7 +29,7 @@
               type="button"
               class="photo-viewer__button photo-viewer__close"
               :aria-label="t('components.photo_viewer.close_label')"
-              :title="t('components.photo_viewer.close_label')"
+              :data-tooltip="t('components.photo_viewer.close_label')"
               @click="requestClose">
               <Icon name="lucide:x" aria-hidden="true" />
             </button>
@@ -99,7 +100,7 @@
               type="button"
               class="photo-viewer__button"
               :aria-label="t('components.photo_viewer.previous')"
-              :title="t('components.photo_viewer.previous')"
+              :data-tooltip="t('components.photo_viewer.previous')"
               @click="navigate(-1)">
               <Icon name="lucide:arrow-left" aria-hidden="true" />
             </button>
@@ -115,7 +116,7 @@
                 class="photo-viewer__button"
                 :disabled="imageState !== 'loaded' || zoom <= 1"
                 :aria-label="t('components.photo_viewer.zoom_out')"
-                :title="t('components.photo_viewer.zoom_out')"
+                :data-tooltip="t('components.photo_viewer.zoom_out')"
                 @click="setZoom(zoom / 1.25)">
                 <Icon name="lucide:minus" aria-hidden="true" />
               </button>
@@ -123,6 +124,7 @@
                 :id="zoomId"
                 type="range"
                 class="photo-viewer__slider"
+                :data-tooltip="t('components.photo_viewer.zoom_label')"
                 min="0"
                 max="100"
                 step="1"
@@ -135,7 +137,7 @@
                 class="photo-viewer__button"
                 :disabled="imageState !== 'loaded' || zoom >= maxZoom"
                 :aria-label="t('components.photo_viewer.zoom_in')"
-                :title="t('components.photo_viewer.zoom_in')"
+                :data-tooltip="t('components.photo_viewer.zoom_in')"
                 @click="setZoom(zoom * 1.25)">
                 <Icon name="lucide:plus" aria-hidden="true" />
               </button>
@@ -146,7 +148,7 @@
                 type="button"
                 class="photo-viewer__button photo-viewer__fit"
                 :aria-label="t('components.photo_viewer.zoom_fit')"
-                :title="t('components.photo_viewer.zoom_fit')"
+                :data-tooltip="t('components.photo_viewer.zoom_fit')"
                 @click="reset">
                 <Icon name="lucide:shrink" aria-hidden="true" />
               </button>
@@ -156,7 +158,7 @@
               type="button"
               class="photo-viewer__button"
               :aria-label="t('components.photo_viewer.next')"
-              :title="t('components.photo_viewer.next')"
+              :data-tooltip="t('components.photo_viewer.next')"
               @click="navigate(1)">
               <Icon name="lucide:arrow-right" aria-hidden="true" />
             </button>

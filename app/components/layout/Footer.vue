@@ -12,6 +12,7 @@
         <NuxtLink
           class="site-footer__home"
           :to="localePath({ name: 'index' })"
+          :data-tooltip="t('components.header.back_home')"
           :aria-label="t('app.logo_alt')">
           <Logo />
         </NuxtLink>
@@ -56,7 +57,7 @@
             :key="link.id"
             class="site-footer__social-link"
             :href="link.url"
-            :title="link.name"
+            :data-tooltip="t(`components.footer.${link.id}`)"
             :aria-label="t(`components.footer.${link.id}`)">
             <Icon
               :name="link.icon"

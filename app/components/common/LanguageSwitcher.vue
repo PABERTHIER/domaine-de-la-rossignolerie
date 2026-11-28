@@ -7,7 +7,8 @@
     <summary
       ref="trigger"
       class="lang-switcher__trigger"
-      :aria-label="`${t('components.lang_switcher.label')}: ${currentLocale?.name ?? locale}`">
+      :aria-label="languageLabel"
+      :data-tooltip="languageLabel">
       <Icon
         class="lang-switcher__language-icon"
         name="lucide:languages"
@@ -55,6 +56,10 @@ const compact = useNativeMediaQuery('(max-width: 640px)')
 
 const currentLocale = computed(() =>
   locales.value.find(item => item.code === locale.value)
+)
+const languageLabel = computed(
+  () =>
+    `${t('components.lang_switcher.label')}: ${currentLocale.value?.name ?? locale.value}`
 )
 const availableLocales = computed(() =>
   locales.value.map(item => {

@@ -6,6 +6,7 @@
     <header class="error-page__header">
       <a
         :href="homePath"
+        :data-tooltip="t('components.header.back_home')"
         :aria-label="t('app.logo_alt')"
         class="error-page__brand"
         @click="recover($event, homePath)">
@@ -37,6 +38,7 @@
         </a>
       </nav>
     </main>
+    <SiteTooltip />
   </div>
 </template>
 

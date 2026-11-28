@@ -14,6 +14,7 @@ Use installed capabilities rather than assuming a helper exists because another 
 | Concern              | Current source                                                                      | Contract                                                                    |
 | -------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | Business data        | [site.ts](../../../app/data/site.ts)                                                | Stable estate/team identities and supplied contact/profile destinations     |
+| Page shell           | [default.vue](../../../app/layouts/default.vue)                                     | Skip link, header, focusable main, footer and SiteTooltip                   |
 | Smooth scroll        | [smooth-scroll.client.ts](../../../app/plugins/smooth-scroll.client.ts)             | `$lenis` plus `$waitForScrollPosition(top)`                                 |
 | Overlay coordination | [overlay-scroll-lock.client.ts](../../../app/plugins/overlay-scroll-lock.client.ts) | Acquire/release independent leases and await `whenUnlocked()`               |
 | Route scroll         | [router.options.ts](../../../app/router.options.ts)                                 | Saved-position priority, safe anchor decoding and sticky-header clearance   |
@@ -41,6 +42,9 @@ Keep stable wine/project IDs independent of translated display values.
 Inspect the layout before adding landmarks or an H1.
 There must be one main landmark and one meaningful H1 per rendered page.
 Reuse shared behavior through components without turning page-specific structure into global machinery.
+`SiteTooltip` reads localized `data-tooltip` text from controls on mouse hover or deliberate keyboard focus, including controls inside native dialogs.
+Inside a native dialog, mark a smaller visible panel with `data-tooltip-boundary` to keep its hints within that panel.
+Use it for helpful supplemental hints, retaining accessible names and clear touch actions without hover.
 
 ## SSR And Lifecycle
 

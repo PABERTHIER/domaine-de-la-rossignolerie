@@ -6,6 +6,11 @@
       class="photo-grid__link"
       :href="media[photo].src"
       :data-photo-src="media[photo].src"
+      :data-tooltip="
+        t('components.photo_grid.open', {
+          caption: t(`pictures.${photo}.title`),
+        })
+      "
       :aria-label="
         t('components.photo_grid.open', {
           caption: t(`pictures.${photo}.title`),
@@ -22,7 +27,9 @@
           @load="scheduleParallax"
           @error="scheduleParallax" />
       </span>
-      <span class="photo-grid__enlarge" aria-hidden="true">＋</span>
+      <span class="photo-grid__enlarge" aria-hidden="true">
+        <Icon name="lucide:plus" class="photo-grid__enlarge-icon" />
+      </span>
     </a>
   </div>
   <PhotoViewer
@@ -259,6 +266,11 @@ onBeforeUnmount(stopParallax)
     font-size: 1.125rem;
     line-height: 1;
     pointer-events: none;
+  }
+
+  &__enlarge-icon {
+    width: 1em;
+    height: 1em;
   }
 }
 

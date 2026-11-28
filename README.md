@@ -21,6 +21,8 @@ The source uses Nuxt 4, Vue 3, TypeScript, SCSS, French/US English locales and V
 | Former services | Recorded legacy path | One-hop permanent redirect to the French home                             |
 
 The default layout owns the skip link, focusable `main-content` landmark and content-driven flex shell.
+It also mounts [SiteTooltip](app/components/common/SiteTooltip.vue), which reads localized `data-tooltip` text on mouse hover or deliberate keyboard focus.
+Controls remain understandable on touch without hints; viewer hints stay inside the visible panel marked with `data-tooltip-boundary`.
 Page compositions and their metadata calls live in [app/pages](app/pages/).
 The header brand returns home; primary destinations belong in [navigation.ts](app/data/navigation.ts).
 Compact navigation opens below the header without moving page content, with native links still visible when JavaScript is unavailable.

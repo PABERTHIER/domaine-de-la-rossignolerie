@@ -45,6 +45,9 @@ Expose one main landmark and one meaningful H1, with headings structured by cont
 Give icon-only controls localized accessible names and keep decorative icons hidden from assistive technology.
 Visible labels must remain represented in their control's accessible name.
 Distinguish essential names from optional tooltip hints; touch access cannot depend on hover.
+The layout's `SiteTooltip` supplements control labels using localized `data-tooltip` text, with mouse hover, deliberate keyboard focus and Escape dismissal.
+Hints remain hoverable and render inside an active native dialog; mark its visible panel with `data-tooltip-boundary` to keep hints within that panel.
+Essential actions remain understandable on touch without them; avoid adding hints to already clear text links or photo tiles.
 Use descriptive alt for informative photos and empty alt for decorative or genuinely redundant images.
 Avoid duplicating full captions and tasting paragraphs in accessible action names.
 
