@@ -15,12 +15,12 @@
       :aria-label="
         t(open ? 'components.header.close_menu' : 'components.header.menu')
       "
-      :title="
+      :data-tooltip="
         t(open ? 'components.header.close_menu' : 'components.header.menu')
       "
       :aria-expanded="open"
       :aria-controls="navigationId"
-      @click="open = !open">
+      @click="toggleMenu">
       <Icon v-show="!open" name="lucide:menu" aria-hidden="true" />
       <Icon v-show="open" name="lucide:x" aria-hidden="true" />
     </button>
@@ -57,6 +57,13 @@ const compact = useNativeMediaQuery('(max-width: 1024px)')
 
 const mounted = ref(false)
 const open = ref(false)
+
+function toggleMenu() {
+  open.value = !open.value
+
+  // WebKit does not consistently focus buttons after pointer activation
+  trigger.value?.focus({ preventScroll: true })
+}
 
 function closeMenu(restoreFocus = false) {
   open.value = false

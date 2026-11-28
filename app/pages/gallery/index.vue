@@ -9,6 +9,7 @@
         v-for="(project, index) in galleryProjects"
         :key="project.id"
         class="gallery__project"
+        :data-tooltip="t(`pages.gallery.projects.${project.id}.title`)"
         :to="localePath(project.path)">
         <span class="gallery__cover-frame">
           <Image

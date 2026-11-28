@@ -14,6 +14,7 @@ Use [content direction](../../docs/content-direction.md) for voice and factual b
 French is the source language; English preserves the same meaning and actions.
 Use `fr-FR.json` and `en-US.json` and preserve natural US English without changing French proper names or factual quantities.
 Search existing namespaces before adding keys and keep component labels with their component's message owner.
+Keep authored tooltips and accessible names in locale JSON; reuse existing control messages for `data-tooltip` hints where appropriate.
 Stable IDs, proper names, contact destinations and verified numerical facts can remain shared data.
 Authored prose, accessible names, image alternatives, errors and metadata belong in translated messages.
 

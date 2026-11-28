@@ -124,6 +124,8 @@ Call an overlay release on dismissal and unmount, and keep native-scroll overlay
 Only focus and viewport scrolling wait for `$overlayScroll.whenUnlocked()`; route navigation itself must remain immediate.
 Keep plugin state per app and preserve listener/observer/timer cleanup during hot replacement and unmount.
 The focus destination and shell landmark ID must agree; inspect their actual consumers when changing that contract.
+The default layout mounts `SiteTooltip`; use localized `data-tooltip` text on controls that benefit from supplemental mouse-hover and keyboard-focus hints.
+Keep accessible names and essential actions understandable on touch without tooltips; avoid adding hints to already clear text links or photo tiles.
 
 ## Routes And Page Workflow
 
@@ -165,6 +167,7 @@ Use [usePolicySeo](app/composables/usePolicySeo.ts) with an explicit request eve
 Use `fr-FR.json` and `en-US.json`, preserving supplied French names and facts while using natural US English.
 New multiword message keys use snake_case; existing wine/project/media IDs remain stable even when their punctuation differs.
 Keep component controls under their actual owner, not mixed into page prose solely because the component is used once.
+Keep authored tooltips and accessible names in locale JSON; reuse existing control messages for `data-tooltip` hints where appropriate.
 Keep shared names and destinations in site data; do not duplicate contact facts independently in messages or schema.
 Use Vue I18n-safe literal syntax for `@`, `|` and braces, and verify dynamic key families as well as literal calls.
 See [content direction](.agents/docs/content-direction.md) for editorial boundaries.
