@@ -5,6 +5,7 @@
     :class="{
       'site-navigation--compact': mounted && compact,
       'site-navigation--open': open,
+      'site-navigation--animated': animated,
     }"
     @keydown.esc="handleEscape"
     @focusout="handleFocusOut">
@@ -27,6 +28,7 @@
     <nav
       :id="navigationId"
       class="site-navigation__links"
+      :inert="mounted && compact && !open"
       data-lenis-prevent
       :aria-label="t('components.header.nav')">
       <ul class="site-navigation__list">
@@ -57,8 +59,10 @@ const compact = useNativeMediaQuery('(max-width: 1024px)')
 
 const mounted = ref(false)
 const open = ref(false)
+const animated = ref(false)
 
 function toggleMenu() {
+  animated.value = true
   open.value = !open.value
 
   // WebKit does not consistently focus buttons after pointer activation
@@ -101,6 +105,8 @@ watch(
 )
 
 watch(compact, async isCompact => {
+  animated.value = false
+
   const active = document.activeElement
   const moveFocus =
     root.value?.contains(active) && (isCompact || active === trigger.value)
@@ -163,10 +169,6 @@ onBeforeUnmount(() => {
     display: flex;
   }
 
-  &--compact:not(&--open) &__links {
-    display: none;
-  }
-
   &--compact &__links {
     position: absolute;
     top: 100%;
@@ -183,6 +185,25 @@ onBeforeUnmount(() => {
     border-bottom: 1px solid rgba($green, 0.25);
     background: $cream;
     box-shadow: 0 8px 16px rgba($ink, 0.1);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-$space-8);
+    pointer-events: none;
+  }
+
+  &--compact.site-navigation--animated &__links {
+    transition:
+      opacity $transition-ui,
+      transform $transition-ui,
+      visibility 0s 0.2s;
+  }
+
+  &--compact.site-navigation--open &__links {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition-delay: 0s;
   }
 
   &__list {
@@ -219,6 +240,14 @@ onBeforeUnmount(() => {
     &__list {
       flex-direction: column;
       margin-top: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-navigation--compact.site-navigation--animated {
+    .site-navigation__links {
+      transition: none;
     }
   }
 }
