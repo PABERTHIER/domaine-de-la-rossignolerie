@@ -1,5 +1,5 @@
 <template>
-  <GalleryProject id="spring" />
+  <GalleryProject id="spring" natural-aspect />
 </template>
 
 <script setup lang="ts">
