@@ -128,6 +128,9 @@
     "photo_grid": {
       "open": "Agrandir : {caption}"
     },
+    "photo_preview": {
+      "open": "Agrandir : {caption}"
+    },
     "gallery_project": {
       "back": "Tous les projets",
       "navigation": "Navigation entre les projets",
