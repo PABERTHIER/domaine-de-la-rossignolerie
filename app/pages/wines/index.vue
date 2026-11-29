@@ -6,25 +6,25 @@
     </div>
     <div class="wines-page__collection">
       <div
-        v-if="interactive"
         class="wines-page__tabs"
-        role="tablist"
+        :role="interactive ? 'tablist' : 'navigation'"
         aria-labelledby="wines-title">
-        <button
+        <a
           v-for="(wine, index) in wines"
           :id="`wine-tab-${wine.id}`"
           :key="wine.id"
           ref="tabs"
           class="wines-page__tab"
-          type="button"
-          role="tab"
-          :aria-selected="active === index"
-          :aria-controls="`wine-panel-${wine.id}`"
-          :tabindex="active === index ? 0 : -1"
-          @click="active = index"
+          :href="wineLinks[index]"
+          :role="interactive ? 'tab' : undefined"
+          :aria-selected="interactive ? active === index : undefined"
+          :aria-current="!interactive && active === index ? 'page' : undefined"
+          :aria-controls="interactive ? `wine-panel-${wine.id}` : undefined"
+          :tabindex="interactive ? (active === index ? 0 : -1) : undefined"
+          @click="onTabClick($event, index)"
           @keydown="onTabKey($event, index)">
           {{ t(`pages.wines.items.${wine.id}.title`) }}
-        </button>
+        </a>
       </div>
       <section
         v-for="(wine, index) in wines"
@@ -35,7 +35,7 @@
         :aria-labelledby="
           interactive ? `wine-tab-${wine.id}` : `wine-title-${wine.id}`
         "
-        :hidden="interactive && active !== index"
+        :hidden="active !== index"
         :tabindex="interactive ? 0 : undefined">
         <div class="wines-page__identity">
           <p class="wines-page__grape">{{ wine.grape }}</p>
@@ -49,7 +49,7 @@
           :alt="t(`pages.wines.items.${wine.id}.alt`)"
           sizes="6rem"
           :ssr-skeleton="false"
-          :priority="index === 0" />
+          :priority="active === index" />
         <div class="wines-page__notes">
           <p>{{ t(`pages.wines.items.${wine.id}.origin`) }}</p>
           <p>{{ t(`pages.wines.items.${wine.id}.notes`) }}</p>
@@ -72,16 +72,141 @@ import { wines } from '~/data/wines'
 
 const { t, n } = useI18n()
 const localePath = useLocalePath()
+const route = useRoute()
+const router = useRouter()
+const nuxtApp = useNuxtApp()
 
-const tabs = useTemplateRef<HTMLButtonElement[]>('tabs')
-const active = useState<number>('wines:selected', () => 0)
+const tabs = useTemplateRef<HTMLAnchorElement[]>('tabs')
 
 const interactive = ref(false)
 
+const active = computed(() => {
+  const requested = route.query.wine
+  const index =
+    typeof requested === 'string'
+      ? wines.findIndex(wine => wine.id === requested)
+      : -1
+
+  return index >= 0 ? index : 0
+})
+
+const wineLinks = computed(() =>
+  wines.map(
+    wine =>
+      router.resolve({
+        path: localePath('/wines'),
+        query: { ...route.query, wine: wine.id },
+        hash: interactive.value ? route.hash : '',
+      }).href
+  )
+)
+
+function selectWine(index: number) {
+  const wine = wines[index]
+
+  if (!wine) {
+    return
+  }
+
+  if (route.query.wine !== wine.id) {
+    void router.replace({
+      path: route.path,
+      query: { ...route.query, wine: wine.id },
+      hash: route.hash,
+    })
+  }
+}
+
+watch(
+  active,
+  async (index, _previous, onCleanup) => {
+    let frame = 0
+    let cancelled = false
+
+    onCleanup(() => {
+      cancelled = true
+      cancelAnimationFrame(frame)
+    })
+
+    await nuxtApp.$overlayScroll.whenUnlocked()
+
+    if (cancelled) {
+      return
+    }
+
+    // Let selected-label styling settle before measuring wrapped tab rows
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        const tab = tabs.value?.find(
+          tab => tab.id === `wine-tab-${wines[index]?.id}`
+        )
+
+        if (
+          active.value !== index ||
+          !tab?.isConnected ||
+          document.activeElement !== tab
+        ) {
+          return
+        }
+
+        const header = document.querySelector<HTMLElement>('.site-header')
+
+        const top =
+          header && getComputedStyle(header).position === 'sticky'
+            ? Math.max(0, header.getBoundingClientRect().bottom) + 16
+            : 16
+
+        const bounds = tab.getBoundingClientRect()
+        const bottom = window.innerHeight - 16
+
+        const delta =
+          bounds.top < top
+            ? bounds.top - top
+            : bounds.bottom > bottom
+              ? bounds.bottom - bottom
+              : 0
+
+        if (delta) {
+          nuxtApp.$lenis.resize()
+          nuxtApp.$lenis.scrollTo(window.scrollY + delta, { immediate: true })
+        }
+      })
+    })
+  },
+  { flush: 'post' }
+)
+
+function onTabClick(event: MouseEvent, index: number) {
+  if (
+    !interactive.value ||
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return
+  }
+
+  event.preventDefault()
+
+  selectWine(index)
+}
+
 function onTabKey(event: KeyboardEvent, index: number) {
+  if (!interactive.value || event.altKey || event.ctrlKey || event.metaKey) {
+    return
+  }
+
   let next: number
 
   switch (event.key) {
+    case ' ':
+      event.preventDefault()
+      selectWine(index)
+
+      return
     case 'ArrowRight':
       next = (index + 1) % wines.length
       break
@@ -100,7 +225,7 @@ function onTabKey(event: KeyboardEvent, index: number) {
 
   event.preventDefault()
 
-  active.value = next
+  selectWine(next)
   tabs.value?.find(tab => tab.id === `wine-tab-${wines[next]?.id}`)?.focus()
 }
 
@@ -128,6 +253,9 @@ useHead(usePageSeo('wines'))
   }
 
   &__tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-width: 0;
     min-height: $control-size;
     padding: $space-16 $space-8;
@@ -135,9 +263,12 @@ useHead(usePageSeo('wines'))
     border-bottom: 3px solid transparent;
     color: $ink;
     line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
     overflow-wrap: anywhere;
 
-    &[aria-selected='true'] {
+    &[aria-selected='true'],
+    &[aria-current='page'] {
       border-bottom-color: $green;
       background: $sage;
       font-weight: 700;
@@ -219,7 +350,8 @@ useHead(usePageSeo('wines'))
 }
 
 @media (forced-colors: active) {
-  .wines-page__tab[aria-selected='true'] {
+  .wines-page__tab[aria-selected='true'],
+  .wines-page__tab[aria-current='page'] {
     border-bottom-color: Highlight;
   }
 }
