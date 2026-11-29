@@ -45,7 +45,12 @@ export default {
       return false
     }
 
-    if (!changingPage && !to.hash && !from.hash) {
+    // Query-only changes retain their viewport, including an unchanged anchor
+    if (
+      !changingPage &&
+      to.hash === from.hash &&
+      (!to.hash || to.fullPath !== from.fullPath)
+    ) {
       return false
     }
 

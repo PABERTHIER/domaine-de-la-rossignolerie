@@ -1,7 +1,9 @@
 <template>
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <NuxtLink class="site-footer__back-top" :to="{ hash: '#page-top' }">
+      <NuxtLink
+        class="site-footer__back-top"
+        :to="{ query: route.query, hash: '#page-top' }">
         <Icon
           name="lucide:arrow-up"
           class="site-footer__icon"
@@ -79,6 +81,7 @@ import { address, contactEmail, phone, socialLinks } from '~/data/site'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+const route = useRoute()
 
 const year = useState('copyright-year', () => new Date().getUTCFullYear())
 
