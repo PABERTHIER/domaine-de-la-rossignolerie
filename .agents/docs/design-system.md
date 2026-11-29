@@ -47,7 +47,9 @@ Adjust a failing UI pairing with the smallest brand-consistent change while pres
 Do not treat every theme variable as a color visibly used by every descendant.
 
 The dark palette uses deep green/teal surfaces, muted warm feature panels, warm body text, pale green accents and a warm focus indicator.
-Fixed role tokens preserve the photographic hero overlay, green story panel, tooltip and dark photo-viewer palette in both themes.
+Fixed role tokens preserve the photographic hero overlay, green story panel and dark photo-viewer palette in both themes.
+Tooltip background, text and border use runtime color aliases: dark ink with paper text in light mode, paper with dark ink text and a warm border in dark mode.
+Forced-colors tooltips retain system colors.
 The bird and supplied photographs keep their original colors.
 [useSiteTheme](../../app/composables/useSiteTheme.ts) owns shared nullable state and the validated 365-day preference cookie; choosing System removes that cookie.
 [useThemeHead](../../app/composables/useThemeHead.ts) aligns browser chrome, while the app and independent error shells render `data-theme` only for explicit Light/Dark preferences.

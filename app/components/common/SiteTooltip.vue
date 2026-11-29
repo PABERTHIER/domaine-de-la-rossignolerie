@@ -448,7 +448,7 @@ watch(() => route.fullPath, hide)
   border-radius: $radius-control;
   background: $tooltip-background;
   color: $tooltip-text;
-  box-shadow: 0 $space-4 $space-12 rgba($tooltip-background, 0.2);
+  box-shadow: 0 $space-4 $space-12 rgba($shadow-color, 0.2);
   font-family: $body-font;
   font-size: 0.875rem;
   font-weight: 400;

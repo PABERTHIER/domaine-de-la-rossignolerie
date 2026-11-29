@@ -29,7 +29,8 @@ Sass tokens are injected by `nuxt.config.ts`; use them without repeating the var
 Prefer the existing color, typography and breakpoint variables.
 Keep CSS-free aliases such as `$paper`, `$green` and `$ink` in `variables.scss`, pointing to semantic runtime colors where appropriate.
 Define light colors first in `default.scss`, followed by the `dark-colors` mixin, explicit dark selector and device-preference fallback for roots without `data-theme`.
-Use fixed role tokens for image overlays, story panels, tooltips and the photo viewer so shared theme aliases do not change their intended contrast.
+Use fixed role tokens for image overlays, story panels and the photo viewer so shared theme aliases do not change their intended contrast.
+Tooltip background, text and border tokens follow the theme, reversing the light/dark surface treatment while preserving forced-colors system values.
 The appearance selector retains its existing component-owned semantic color usage.
 Keep CSS-emitting sheets out of repeated token injection and do not introduce a parallel styling framework.
 

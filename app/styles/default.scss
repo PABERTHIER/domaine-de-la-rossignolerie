@@ -1,5 +1,5 @@
 // Runtime colors share the existing Sass palette
-// Photograph overlays, story panels, tooltips and the photo viewer retain their fixed palette
+// Photograph overlays, story panels and the photo viewer retain their fixed palette
 :root {
   color-scheme: light;
   --color-surface: #fffdfb;
@@ -17,6 +17,9 @@
   --color-action-hover: #0d2120;
   --color-error: #8b1e1e;
   --color-focus: #285a5b;
+  --color-tooltip-background: #0d2120;
+  --color-tooltip-text: #fffdfb;
+  --color-tooltip-border: #b3bfb0;
 }
 
 @mixin dark-colors {
@@ -36,6 +39,9 @@
   --color-action-hover: #c1dfd1;
   --color-error: #ffb8a7;
   --color-focus: #ffd18c;
+  --color-tooltip-background: #fffdfb;
+  --color-tooltip-text: #0d2120;
+  --color-tooltip-border: #ffb84d;
 }
 
 :root[data-theme='dark'] {

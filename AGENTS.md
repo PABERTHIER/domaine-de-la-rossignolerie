@@ -204,7 +204,7 @@ Do not install dependencies or introduce application scaffolding solely to valid
   Sass tokens are injected by `nuxt.config.ts`; use them without repeating the variables import in every component.
   Prefer the existing color, typography and breakpoint variables.
   Keep theme-aware Sass aliases in `variables.scss` and runtime light colors followed by the `dark-colors` mixin in `default.scss`.
-  Keep deliberately fixed photo-overlay, story, tooltip and viewer colors in named Sass tokens.
+  Keep deliberately fixed photo-overlay, story and viewer colors in named Sass tokens.
   Keep local appearance scoped and use qualified BEM blocks with intentional nesting.
 - Preserve one main landmark and one meaningful H1 per rendered page.
   Inspect the shell before deciding where those landmarks belong.

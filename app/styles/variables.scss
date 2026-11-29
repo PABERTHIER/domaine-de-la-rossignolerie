@@ -14,6 +14,9 @@ $input-background: var(--color-input);
 $action-text: var(--color-on-action);
 $action-hover: var(--color-action-hover);
 $focus-color: var(--color-focus);
+$tooltip-background: var(--color-tooltip-background);
+$tooltip-text: var(--color-tooltip-text);
+$tooltip-border: var(--color-tooltip-border);
 
 // fixed feature and overlay colors
 $shadow-color: #0d2120;
@@ -21,9 +24,6 @@ $hero-background: #0d2120;
 $hero-text: #fffdfb;
 $story-background: #075f47;
 $story-text: #fffdfb;
-$tooltip-background: #0d2120;
-$tooltip-text: #fffdfb;
-$tooltip-border: #b3bfb0;
 $viewer-background: #0d2120;
 $viewer-text: #fffdfb;
 $viewer-muted: #dbdad0;
