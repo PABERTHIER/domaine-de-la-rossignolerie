@@ -58,13 +58,15 @@
   "error": {
     "not_found": {
       "title": "Page not found",
-      "description": "This page does not exist. Visit the homepage to return to the estate."
+      "description": "This page does not exist."
     },
     "unexpected": {
       "title": "Something went wrong",
       "description": "Please try again in a few moments."
     },
+    "recovery_description": "Return to the estate's homepage or discover our wines.",
     "home": "Return to the homepage",
+    "wines": "Discover our wines",
     "code": "Error {code}",
     "navigation": "Return to the website"
   },

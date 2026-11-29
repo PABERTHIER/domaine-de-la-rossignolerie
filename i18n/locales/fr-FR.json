@@ -58,13 +58,15 @@
   "error": {
     "not_found": {
       "title": "Page introuvable",
-      "description": "Cette page n'existe pas. Retrouvez le domaine depuis l'accueil."
+      "description": "Cette page n'existe pas."
     },
     "unexpected": {
       "title": "Une erreur est survenue",
       "description": "Veuillez réessayer dans quelques instants."
     },
+    "recovery_description": "Retrouvez le domaine depuis l'accueil ou découvrez nos vins.",
     "home": "Revenir à l'accueil",
+    "wines": "Découvrir nos vins",
     "code": "Erreur {code}",
     "navigation": "Revenir sur le site"
   },
