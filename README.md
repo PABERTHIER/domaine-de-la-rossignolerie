@@ -25,7 +25,8 @@ It also mounts [SiteTooltip](app/components/common/SiteTooltip.vue), which reads
 Controls remain understandable on touch without hints; viewer hints stay inside the visible panel marked with `data-tooltip-boundary`.
 Page compositions and their metadata calls live in [app/pages](app/pages/).
 The header brand returns home; primary destinations belong in [navigation.ts](app/data/navigation.ts).
-Compact navigation opens below the header without moving page content, with native links still visible when JavaScript is unavailable.
+Compact navigation uses a native details/summary disclosure from the first render and opens below the header without moving page content.
+Its links remain available through that disclosure without JavaScript; CSS selects the compact or desktop presentation.
 The independent error shell has its own skip link, main, status heading, proportional bird mark and localized recovery.
 Native modified clicks remain available on recovery links.
 
