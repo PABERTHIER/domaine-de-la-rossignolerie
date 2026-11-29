@@ -48,6 +48,7 @@
           :src="media[wine.image].src"
           :alt="t(`pages.wines.items.${wine.id}.alt`)"
           sizes="6rem"
+          :ssr-skeleton="false"
           :priority="index === 0" />
         <div class="wines-page__notes">
           <p>{{ t(`pages.wines.items.${wine.id}.origin`) }}</p>

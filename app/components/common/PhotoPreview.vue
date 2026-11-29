@@ -7,10 +7,13 @@
     @click="openPhoto">
     <Image
       class="photo-preview__image"
+      :class="{ 'photo-preview__image--failed': failed }"
       :src="src"
       :alt="alt"
       :sizes="sizes"
-      :priority="priority" />
+      :priority="priority"
+      @failure="failed = $event" />
+    <ImageUnavailable v-if="failed" />
     <span class="photo-preview__enlarge" aria-hidden="true">
       <Icon name="lucide:plus" />
     </span>
@@ -42,10 +45,15 @@ const {
 }>()
 
 const { t } = useI18n()
+const failed = ref(false)
 
-const openLabel = computed(() =>
-  t('components.photo_preview.open', { caption: alt })
-)
+const openLabel = computed(() => {
+  const label = t('components.photo_preview.open', { caption: alt })
+
+  return failed.value
+    ? t('components.image_unavailable.label', { label })
+    : label
+})
 const images = computed<readonly ImageSource[]>(() => [{ src, title, alt }])
 
 const { viewerImage, viewerVisible, viewerOpener, openViewer, closeViewer } =
@@ -86,6 +94,10 @@ function openPhoto(event: MouseEvent) {
     max-height: inherit;
     aspect-ratio: inherit;
     object-fit: inherit;
+
+    &--failed {
+      visibility: hidden;
+    }
   }
 
   &__enlarge {

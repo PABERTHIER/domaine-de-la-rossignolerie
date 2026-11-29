@@ -9,15 +9,25 @@
         v-for="(project, index) in galleryProjects"
         :key="project.id"
         class="gallery__project"
-        :data-tooltip="t(`pages.gallery.projects.${project.id}.title`)"
+        :data-tooltip="
+          failedCovers.has(project.id)
+            ? coverFailureLabel(project)
+            : t(`pages.gallery.projects.${project.id}.title`)
+        "
+        :aria-label="
+          failedCovers.has(project.id) ? coverFailureLabel(project) : undefined
+        "
         :to="localePath(project.path)">
         <span class="gallery__cover-frame">
           <Image
             class="gallery__cover"
+            :class="{ 'gallery__cover--failed': failedCovers.has(project.id) }"
             :src="media[project.images[0]].src"
             :alt="t(`pictures.${project.images[0]}.title`)"
             sizes="(min-width: 1536px) 453px, (min-width: 1280px) 30vw, (min-width: 640px) 45vw, 92vw"
-            :priority="index === 0" />
+            :priority="index === 0"
+            @failure="setCoverFailure(project.id, $event)" />
+          <ImageUnavailable v-if="failedCovers.has(project.id)" />
         </span>
         <h2>{{ t(`pages.gallery.projects.${project.id}.title`) }}</h2>
         <p>{{ t(`pages.gallery.projects.${project.id}.date`) }}</p>
@@ -28,10 +38,30 @@
 
 <script setup lang="ts">
 import { galleryProjects } from '~/data/gallery'
+import type { ProjectId } from '~/data/gallery'
 import media from '~/data/media.json'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+const failedCovers = ref(new Set<ProjectId>())
+
+function coverFailureLabel(project: (typeof galleryProjects)[number]) {
+  const label = [
+    t(`pictures.${project.images[0]}.title`),
+    t(`pages.gallery.projects.${project.id}.title`),
+    t(`pages.gallery.projects.${project.id}.date`),
+  ].join(' ')
+
+  return t('components.image_unavailable.label', { label })
+}
+
+function setCoverFailure(id: ProjectId, failed: boolean) {
+  if (failed) {
+    failedCovers.value.add(id)
+  } else {
+    failedCovers.value.delete(id)
+  }
+}
 
 useHead(usePageSeo('gallery'))
 </script>
@@ -83,6 +113,7 @@ useHead(usePageSeo('gallery'))
   }
 
   &__cover-frame {
+    position: relative;
     display: block;
     aspect-ratio: 1;
     overflow: hidden;
@@ -92,6 +123,10 @@ useHead(usePageSeo('gallery'))
     width: 100%;
     height: 100%;
     object-fit: cover;
+
+    &--failed {
+      visibility: hidden;
+    }
   }
 }
 

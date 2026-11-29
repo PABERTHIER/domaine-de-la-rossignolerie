@@ -71,6 +71,10 @@
     "navigation": "Revenir sur le site"
   },
   "components": {
+    "image_unavailable": {
+      "message": "Aperçu indisponible",
+      "label": "{label} — aperçu indisponible"
+    },
     "theme_switcher": {
       "label": "Apparence",
       "current": "Apparence : {theme}",

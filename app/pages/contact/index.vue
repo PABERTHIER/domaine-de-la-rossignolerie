@@ -57,6 +57,7 @@ useHead(usePageSeo('contact'))
     width: 100%;
     height: 100%;
     max-height: 32rem;
+    aspect-ratio: 1080 / 1616;
     object-fit: cover;
   }
 
