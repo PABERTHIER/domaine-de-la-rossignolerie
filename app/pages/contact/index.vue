@@ -1,10 +1,11 @@
 <template>
   <div class="contact-page">
     <section class="contact-page__intro" aria-labelledby="contact-title">
-      <Image
+      <PhotoPreview
         class="contact-page__photo"
         :src="media.contact.src"
         :alt="t('pictures.contact.title')"
+        :title="t('pages.contact.title')"
         sizes="(min-width: 1548px) 704px, (min-width: 1280px) 46vw, 92vw"
         priority />
       <div class="contact-page__enquiry">

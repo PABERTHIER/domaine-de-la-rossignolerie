@@ -5,10 +5,11 @@
         <h1 id="about-title">{{ t('pages.about.title') }}</h1>
         <p>{{ t('pages.about.intro') }}</p>
       </div>
-      <Image
+      <PhotoPreview
         class="about__landscape"
         :src="media.history.src"
         :alt="t('pictures.history.title')"
+        :title="t('pages.about.title')"
         sizes="(min-width: 1548px) 704px, (min-width: 768px) 46vw, 92vw"
         priority />
     </section>
