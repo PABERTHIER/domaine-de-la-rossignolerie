@@ -29,6 +29,7 @@
             class="home-page__journey-image"
             :src="media[journey.image].src"
             alt=""
+            :ssr-skeleton="journey.image !== 'home-wine'"
             sizes="(min-width: 1536px) 470px, (min-width: 768px) 31vw, 92vw" />
         </span>
         <div class="home-page__journey-copy">

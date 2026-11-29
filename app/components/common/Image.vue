@@ -13,8 +13,8 @@
     :loading="priority ? 'eager' : loading"
     :fetchpriority="priority ? 'high' : 'auto'"
     decoding="async"
-    @load="settle"
-    @error="settle" />
+    @load="syncImageState"
+    @error="syncImageState" />
 </template>
 
 <script setup lang="ts">
@@ -32,6 +32,7 @@ const {
   priority = false,
   loading = 'lazy',
   skeleton = true,
+  ssrSkeleton = true,
 } = defineProps<{
   src: string
   alt: string
@@ -42,7 +43,11 @@ const {
   priority?: boolean
   loading?: 'lazy' | 'eager'
   skeleton?: boolean
+  // Transparent images can defer the placeholder until completion is detectable
+  ssrSkeleton?: boolean
 }>()
+
+const emit = defineEmits<{ failure: [failed: boolean] }>()
 
 const dimensions = computed(() => {
   const catalog: Readonly<Record<string, ImageDimensions | undefined>> =
@@ -64,41 +69,41 @@ const resolvedSrcset = computed(() => {
 })
 
 const image = useTemplateRef('image')
-const pending = ref(false)
+const pending = ref(ssrSkeleton)
 
-let placeholderTimer: ReturnType<typeof setTimeout> | undefined
+let reportedFailure: boolean | undefined
 
-function settle(event?: Event) {
-  if (event && event.target !== image.value) {
+function reportFailure(failed: boolean) {
+  if (failed === reportedFailure) {
     return
   }
 
-  clearTimeout(placeholderTimer)
+  reportedFailure = failed
 
-  pending.value = false
+  emit('failure', failed)
 }
 
-function trackLoading() {
-  settle()
+function syncImageState(event?: Event) {
+  const element = image.value
 
-  if (!skeleton || image.value?.complete) {
+  if (!element || (event && event.target !== element)) {
     return
   }
 
-  // Avoid a placeholder flash for cached and quickly loaded images
-  // Keep the native image visible for progressive loading and no-JS use
-  placeholderTimer = setTimeout(() => {
-    pending.value = !image.value?.complete
-  }, 150)
+  // Read the current request, including cached completion and responsive-image changes
+  // An event from an earlier request must not override a successful current image
+  pending.value = !element.complete
+
+  reportFailure(element.complete && element.naturalWidth === 0)
 }
 
-onMounted(trackLoading)
+onMounted(syncImageState)
 
-watch([() => src, resolvedSrcset, () => sizes, () => skeleton], trackLoading, {
-  flush: 'post',
-})
-
-onBeforeUnmount(settle)
+watch(
+  [() => src, resolvedSrcset, () => sizes, () => skeleton],
+  () => syncImageState(),
+  { flush: 'post' }
+)
 </script>
 
 <style lang="scss" scoped>
@@ -112,12 +117,22 @@ onBeforeUnmount(settle)
   &--loading {
     background: linear-gradient(110deg, $cream 20%, $paper 50%, $cream 80%);
     background-size: 200% 100%;
+    animation: skeletonReveal 0s 0.15s backwards;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .image--loading {
-    animation: skeletonShimmer 1.8s ease-in-out infinite;
+    animation:
+      skeletonReveal 0s 0.15s backwards,
+      skeletonShimmer 1.8s ease-in-out 0.15s infinite;
+  }
+}
+
+@media (scripting: none) {
+  .image--loading {
+    background: none;
+    animation: none;
   }
 }
 </style>

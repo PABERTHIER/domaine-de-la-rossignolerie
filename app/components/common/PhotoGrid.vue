@@ -8,26 +8,21 @@
         class="photo-grid__link"
         :href="media[photo].src"
         :data-photo-src="media[photo].src"
-        :data-tooltip="
-          t('components.photo_grid.open', {
-            caption: t(`pictures.${photo}.title`),
-          })
-        "
-        :aria-label="
-          t('components.photo_grid.open', {
-            caption: t(`pictures.${photo}.title`),
-          })
-        "
+        :data-tooltip="photoLabel(photo)"
+        :aria-label="photoLabel(photo)"
         @click="openPhoto($event, index)">
         <span class="photo-grid__frame">
           <Image
             class="photo-grid__image"
+            :class="{ 'photo-grid__image--failed': failedPhotos.has(photo) }"
             :src="media[photo].src"
             :alt="t(`pictures.${photo}.title`)"
             :sizes="sizes"
             :priority="priority && index === 0"
+            @failure="setPhotoFailure(photo, $event)"
             @load="scheduleParallax"
             @error="scheduleParallax" />
+          <ImageUnavailable v-if="failedPhotos.has(photo)" />
         </span>
         <span class="photo-grid__enlarge" aria-hidden="true">
           <Icon name="lucide:plus" class="photo-grid__enlarge-icon" />
@@ -73,6 +68,8 @@ const motionAllowed = useNativeMediaQuery(
   '(prefers-reduced-motion: no-preference)'
 )
 
+const failedPhotos = ref(new Set<keyof typeof media>())
+
 const images = computed<readonly ImageSource[]>(() =>
   photos.map(photo => ({
     src: media[photo].src,
@@ -95,6 +92,24 @@ let resizeObserver: ResizeObserver | undefined
 let animationFrame: number | undefined
 let gridVisible = false
 let frames: HTMLElement[] = []
+
+function photoLabel(photo: keyof typeof media) {
+  const label = t('components.photo_grid.open', {
+    caption: t(`pictures.${photo}.title`),
+  })
+
+  return failedPhotos.value.has(photo)
+    ? t('components.image_unavailable.label', { label })
+    : label
+}
+
+function setPhotoFailure(photo: keyof typeof media, failed: boolean) {
+  if (failed) {
+    failedPhotos.value.add(photo)
+  } else {
+    failedPhotos.value.delete(photo)
+  }
+}
 
 function updateParallax() {
   animationFrame = undefined
@@ -255,6 +270,7 @@ onBeforeUnmount(stopParallax)
   }
 
   &__frame {
+    position: relative;
     display: block;
     aspect-ratio: 3 / 2;
     overflow: hidden;
@@ -264,6 +280,10 @@ onBeforeUnmount(stopParallax)
     width: 100%;
     height: 100%;
     object-fit: cover;
+
+    &--failed {
+      visibility: hidden;
+    }
   }
 
   &__caption {

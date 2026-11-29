@@ -71,6 +71,10 @@
     "navigation": "Return to the website"
   },
   "components": {
+    "image_unavailable": {
+      "message": "Preview unavailable",
+      "label": "{label} — preview unavailable"
+    },
     "theme_switcher": {
       "label": "Appearance",
       "current": "Appearance: {theme}",
