@@ -29,13 +29,22 @@
         {{ t('error.code', { code: statusCode }) }}
       </p>
       <h1 class="error-page__title">{{ title }}</h1>
-      <p class="error-page__description">{{ description }}</p>
+      <div class="error-page__description">
+        <p>{{ explanation }}</p>
+        <p>{{ recoveryDescription }}</p>
+      </div>
       <nav class="error-page__actions" :aria-label="t('error.navigation')">
         <a
           :href="homePath"
           class="error-page__action"
           @click="recover($event, homePath)">
           {{ t('error.home') }}
+        </a>
+        <a
+          :href="winesPath"
+          class="error-page__action"
+          @click="recover($event, winesPath)">
+          {{ t('error.wines') }}
         </a>
       </nav>
     </main>
@@ -65,8 +74,13 @@ const errorKind = computed(() =>
   statusCode.value === 404 ? 'not_found' : 'unexpected'
 )
 const title = computed(() => t(`error.${errorKind.value}.title`))
-const description = computed(() => t(`error.${errorKind.value}.description`))
+const explanation = computed(() => t(`error.${errorKind.value}.description`))
+const recoveryDescription = computed(() => t('error.recovery_description'))
+const description = computed(
+  () => `${explanation.value} ${recoveryDescription.value}`
+)
 const homePath = computed(() => localePath('/'))
+const winesPath = computed(() => localePath('/wines'))
 
 const [logoWidth, logoHeight] = imageDimensions['/images/bird-320.webp']
 const imagePath = pageSeo.home.image
@@ -176,11 +190,16 @@ async function recover(event: MouseEvent, path: string) {
 
   &__description {
     max-width: 52ch;
+
+    p {
+      margin: 0;
+    }
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
+    gap: $space-8 $space-24;
     margin-top: $space-24;
   }
 
