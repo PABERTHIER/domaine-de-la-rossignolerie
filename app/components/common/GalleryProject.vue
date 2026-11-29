@@ -17,6 +17,7 @@
       :photos="project.images"
       :title="t(`pages.gallery.projects.${project.id}.title`)"
       :captions="captions"
+      :natural-aspect="naturalAspect"
       sizes="(min-width: 1536px) 696px, (min-width: 768px) 45vw, 92vw"
       priority />
     <nav
@@ -49,9 +50,14 @@
 import { galleryProjects, projects } from '~/data/gallery'
 import type { ProjectId } from '~/data/gallery'
 
-const { id, captions = false } = defineProps<{
+const {
+  id,
+  captions = false,
+  naturalAspect = false,
+} = defineProps<{
   id: ProjectId
   captions?: boolean
+  naturalAspect?: boolean
 }>()
 
 const { t, te } = useI18n()
