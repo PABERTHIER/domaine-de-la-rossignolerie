@@ -16,6 +16,7 @@
     <PhotoGrid
       :photos="project.images"
       :title="t(`pages.gallery.projects.${project.id}.title`)"
+      :captions="captions"
       sizes="(min-width: 1536px) 696px, (min-width: 768px) 45vw, 92vw"
       priority />
     <nav
@@ -48,7 +49,10 @@
 import { galleryProjects, projects } from '~/data/gallery'
 import type { ProjectId } from '~/data/gallery'
 
-const { id } = defineProps<{ id: ProjectId }>()
+const { id, captions = false } = defineProps<{
+  id: ProjectId
+  captions?: boolean
+}>()
 
 const { t, te } = useI18n()
 const localePath = useLocalePath()
