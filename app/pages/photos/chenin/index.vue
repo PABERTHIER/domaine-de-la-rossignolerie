@@ -1,5 +1,5 @@
 <template>
-  <GalleryProject id="chenin" />
+  <GalleryProject id="chenin" natural-aspect />
 </template>
 
 <script setup lang="ts">
