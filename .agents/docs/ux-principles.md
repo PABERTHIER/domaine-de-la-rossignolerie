@@ -21,6 +21,8 @@ Root language detection follows Nuxt I18n; direct French/English URLs use `/fr` 
 ## Navigation And Language
 
 Expose the primary destinations and language control clearly at desktop and mobile sizes.
+Keep the header's brand and action groups on one row while they fit, then center the brand above the actions using CSS wrapping.
+Allow the actions to wrap again when needed instead of shrinking or clipping controls.
 Language controls identify Français and English and preserve the equivalent page or project.
 Keep expanded menu state separate from translated display strings.
 Navigation links retain native modified-click and open-in-new-tab behavior.

@@ -3,7 +3,6 @@
     id="page-top"
     ref="header"
     class="site-header"
-    :class="{ 'site-header--enhanced': mounted }"
     :style="
       headerHeight ? { '--site-header-height': `${headerHeight}px` } : undefined
     ">
@@ -19,6 +18,7 @@
       <div class="site-header__actions">
         <Navigation />
         <LanguageSwitcher />
+        <ThemeSwitcher />
       </div>
     </div>
   </header>
@@ -32,14 +32,11 @@ const localePath = useLocalePath()
 
 const header = useTemplateRef('header')
 
-const mounted = ref(false)
 const headerHeight = ref(0)
 
 let headerObserver: ResizeObserver | undefined
 
 onMounted(() => {
-  mounted.value = true
-
   if (header.value) {
     headerObserver = new ResizeObserver(() => {
       headerHeight.value = header.value?.offsetHeight ?? 0
@@ -62,13 +59,14 @@ onBeforeUnmount(() => {
     $space-8;
   padding-inline: calc(#{$page-gutter} + env(safe-area-inset-left, 0px))
     calc(#{$page-gutter} + env(safe-area-inset-right, 0px));
-  border-bottom: 1px solid rgba($green, 0.15);
+  border-bottom: 1px solid $divider-color;
   background: $cream;
 
   &__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: $space-12;
     max-width: $content-max-width;
     margin-inline: auto;
@@ -76,10 +74,14 @@ onBeforeUnmount(() => {
 
   &__brand {
     display: flex;
+    flex: 0 1 auto;
     align-items: center;
     gap: $space-12;
     min-width: 0;
     min-height: $control-size;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: center;
     text-decoration: none;
     font: 400 1.5rem / 1.25 $heading-font;
     letter-spacing: 0.025em;
@@ -91,29 +93,72 @@ onBeforeUnmount(() => {
 
   &__actions {
     display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: $space-12;
     min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: ($breakpoint-laptop + 1px)) {
+  .site-header {
+    &__inner {
+      display: grid;
+      grid-template-columns: minmax(min-content, 1fr) auto;
+    }
+
+    &__brand {
+      margin-inline: 0;
+      overflow-wrap: normal;
+      text-align: start;
+    }
+
+    &__actions {
+      justify-content: flex-end;
+    }
   }
 }
 
 @media (max-width: $breakpoint-laptop) {
-  .site-header:not(.site-header--enhanced) {
-    .site-header__inner {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .site-header__actions {
-      justify-content: space-between;
-    }
-  }
-
   .site-header__brand {
     font-size: 1.3rem;
   }
 }
 
+@media (min-width: ($breakpoint-mobile + 1px)) and (max-width: $breakpoint-laptop) {
+  .site-header__brand {
+    margin-inline: 0 auto;
+    text-align: start;
+  }
+}
+
 @media (max-width: $breakpoint-mobile) {
+  .site-header__actions :deep(.theme-switcher) {
+    position: static;
+  }
+
+  .site-header__actions :deep(.theme-switcher__options) {
+    inset-inline-end: calc(#{$page-gutter} + env(safe-area-inset-right, 0px));
+    max-width: min(
+      18rem,
+      calc(
+        100% - 2 *
+          #{$page-gutter} - env(safe-area-inset-left, 0px) - env(
+            safe-area-inset-right,
+            0px
+          )
+      )
+    );
+  }
+
+  .site-header__actions :deep(.site-navigation) {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+
   .site-header__actions {
     gap: $space-4;
   }

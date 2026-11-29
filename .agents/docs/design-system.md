@@ -8,6 +8,9 @@ Improvements should address concrete readability, layout or interaction needs wi
 
 Current owners are [variables.scss](../../app/styles/variables.scss) for CSS-free tokens, [default.scss](../../app/styles/default.scss) for base/focus/motion rules, [keyframes.scss](../../app/styles/keyframes.scss) for shared animations and [shared.scss](../../app/styles/shared.scss) for reusable classes.
 [Nuxt configuration](../../nuxt.config.ts) loads the base, keyframe and shared-class sheets once and injects only tokens into component SCSS.
+Use injected Sass tokens without repeating the variables import in every component.
+Theme-aware aliases in `variables.scss` reference runtime colors; `default.scss` defines the light values first, then the `dark-colors` mixin and explicit/system selectors.
+Keep the appearance selector's existing semantic color usage and component-owned presentation.
 The [default layout](../../app/layouts/default.vue) owns the flex shell, focusable main and safe-area-aware content padding.
 
 | Concern              | Ownership rule                                                                                           |
@@ -43,6 +46,13 @@ Check actual rendered foreground/background pairs, including focus rings, disabl
 Adjust a failing UI pairing with the smallest brand-consistent change while preserving the bird mark.
 Do not treat every theme variable as a color visibly used by every descendant.
 
+The dark palette uses deep green/teal surfaces, muted warm feature panels, warm body text, pale green accents and a warm focus indicator.
+Fixed role tokens preserve the photographic hero overlay, green story panel, tooltip and dark photo-viewer palette in both themes.
+The bird and supplied photographs keep their original colors.
+[useSiteTheme](../../app/composables/useSiteTheme.ts) owns shared nullable state and the validated 365-day preference cookie; choosing System removes that cookie.
+[useThemeHead](../../app/composables/useThemeHead.ts) aligns browser chrome, while the app and independent error shells render `data-theme` only for explicit Light/Dark preferences.
+With no explicit preference, CSS follows the device before hydration and without JavaScript.
+
 ## Typography And Hierarchy
 
 Use the condensed character of Oswald for headings and readable Roboto-style body/UI text.
@@ -61,6 +71,10 @@ Preserve the browser's preferred root font size and comfortable body text.
 Do not reproduce excessively thin or low-contrast text merely for visual similarity.
 
 ## Page Composition
+
+Let the header's brand and actions share one row while their content fits.
+Use CSS flex wrapping to place the brand in a centered first row when the groups separate, and allow the action controls to wrap independently on very narrow screens.
+Keep this behavior content-driven rather than adding a viewport measurement or a fixed mobile split breakpoint.
 
 | Area    | Recognizable composition                                                          | Responsive treatment                                                           |
 | ------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |

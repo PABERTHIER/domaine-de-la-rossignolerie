@@ -7,6 +7,9 @@
 
 <script setup lang="ts">
 const localeHead = useLocaleHead({ seo: true })
+const { theme } = useSiteTheme()
+
+useThemeHead()
 
 const route = useRoute()
 const head = injectHead()
@@ -26,7 +29,10 @@ const removeReviewLinks = head.hooks?.hook('tags:afterResolve', context => {
 onScopeDispose(() => removeReviewLinks?.())
 
 useHead(() => ({
-  htmlAttrs: localeHead.value.htmlAttrs,
+  htmlAttrs: {
+    ...localeHead.value.htmlAttrs,
+    'data-theme': theme.value ?? undefined,
+  },
   link: localeHead.value.link,
   meta: localeHead.value.meta,
 }))

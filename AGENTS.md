@@ -115,6 +115,7 @@ server/utils/                         # Contact validation, delivery, request li
 | App shell               | [app.vue](app/app.vue), [default layout](app/layouts/default.vue), [error shell](app/error.vue)           | Locale head, one layout-owned main and independent status-preserving recovery                                          |
 | SEO                     | [registry](app/data/seo.ts), [helper](app/composables/usePageSeo.ts), [types](app/types/seo.ts)           | Actual pages only, reactive head/schema and typed image references                                                     |
 | Styles                  | [styles](app/styles/)                                                                                     | CSS-free tokens injected once; base, shared keyframes and classes loaded once                                          |
+| Appearance              | [useSiteTheme](app/composables/useSiteTheme.ts), [useThemeHead](app/composables/useThemeHead.ts)          | Shared nullable theme preference, validated cookie, System reset and reactive browser chrome                           |
 | Public media            | [manifest](app/data/media.json), [dimension catalog](app/data/imageDimensions.ts), [public](public/)      | Supplied variants and measured file dimensions, with stable identities                                                 |
 | Navigation              | [navigation.ts](app/data/navigation.ts)                                                                   | Ordered primary paths and translation keys; the brand owns the home link                                               |
 | Legacy URLs             | [redirect mappings](app/data/legacyRoutes.ts), [server middleware](server/middleware/legacy-redirects.ts) | Recorded source URLs redirect to French pages with query preservation                                                  |
@@ -200,11 +201,19 @@ Do not install dependencies or introduce application scaffolding solely to valid
   Keep page composition with its page and avoid abstractions or dependencies introduced only for hypothetical reuse.
 - Give tokens, base rules, reusable classes and shared animation definitions distinct owners.
   Inject only CSS-free Sass tokens; load CSS-emitting styles once.
+  Sass tokens are injected by `nuxt.config.ts`; use them without repeating the variables import in every component.
+  Prefer the existing color, typography and breakpoint variables.
+  Keep theme-aware Sass aliases in `variables.scss` and runtime light colors followed by the `dark-colors` mixin in `default.scss`.
+  Keep deliberately fixed photo-overlay, story, tooltip and viewer colors in named Sass tokens.
   Keep local appearance scoped and use qualified BEM blocks with intentional nesting.
 - Preserve one main landmark and one meaningful H1 per rendered page.
   Inspect the shell before deciding where those landmarks belong.
 - Keep stable identities and verified factual data separate from translated prose, accessible labels, image alternatives and metadata.
   Derive translated script-side collections reactively.
+
+Use `useSiteTheme()` for the shared Light/Dark preference; `null` means follow the device and removes the saved cookie when selected.
+The app and independent error shells call `useThemeHead()` and render `data-theme` only for explicit choices, preserving SSR and CSS system-preference behavior.
+Keep header wrapping content-driven: one row while the brand and actions fit, a centered brand row when they separate, and independently wrapping actions.
 
 ### Content, URLs And Integrations
 

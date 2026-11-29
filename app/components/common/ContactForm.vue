@@ -578,7 +578,7 @@ onBeforeUnmount(() => {
     padding: $space-10;
     border: 1px solid $green;
     border-radius: 0;
-    background: rgba($paper, 0.55);
+    background: $input-background;
     color: $ink;
     scroll-margin-top: calc(var(--site-header-height, 80px) + 16px);
   }
@@ -597,7 +597,7 @@ onBeforeUnmount(() => {
 
   &__send {
     min-width: min(128px, 100%);
-    color: $paper;
+    color: $action-text;
     background: $vine;
   }
 

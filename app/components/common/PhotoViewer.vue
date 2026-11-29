@@ -641,11 +641,11 @@ onBeforeUnmount(() => {
     calc(#{$space-16} + env(safe-area-inset-left));
   border: 0;
   background: transparent;
-  color: $paper;
+  color: $viewer-text;
   color-scheme: dark;
 
   :focus-visible {
-    outline-color: $yellow;
+    outline-color: $viewer-accent;
     outline-offset: 1px;
   }
 
@@ -661,7 +661,7 @@ onBeforeUnmount(() => {
   &__backdrop {
     position: fixed;
     inset: 0;
-    background: rgba($ink, 0.8);
+    background: rgba($viewer-background, 0.8);
     -webkit-backdrop-filter: blur($space-6);
     backdrop-filter: blur($space-6);
     pointer-events: none;
@@ -693,7 +693,7 @@ onBeforeUnmount(() => {
     align-items: flex-start;
     gap: $space-16;
     padding: $space-16 $space-20;
-    border-bottom: $border-width solid rgba($sage, 0.3);
+    border-bottom: $border-width solid rgba($viewer-border, 0.3);
     background: $viewer-surface;
   }
 
@@ -701,7 +701,7 @@ onBeforeUnmount(() => {
     flex: 1;
     min-width: 0;
     margin: 0;
-    color: $paper;
+    color: $viewer-text;
     font-size: 1.125rem;
     font-weight: 400;
     line-height: 1.5;
@@ -715,10 +715,10 @@ onBeforeUnmount(() => {
     min-width: $control-size;
     min-height: $control-size;
     padding: $space-8;
-    border: $border-width solid $sage;
+    border: $border-width solid $viewer-border;
     border-radius: $radius-control;
-    background: $green;
-    color: $paper;
+    background: $viewer-control;
+    color: $viewer-text;
     font-size: 0.9375rem;
     line-height: 1.4;
 
@@ -751,7 +751,7 @@ onBeforeUnmount(() => {
     margin: $space-4;
     overflow: auto;
     overscroll-behavior: contain;
-    background: $ink;
+    background: $viewer-background;
     touch-action: none;
     scrollbar-width: none;
     cursor: zoom-in;
@@ -796,7 +796,7 @@ onBeforeUnmount(() => {
     align-items: center;
     gap: $space-8;
     padding: $space-8 $space-20;
-    border-top: $border-width solid rgba($sage, 0.3);
+    border-top: $border-width solid rgba($viewer-border, 0.3);
 
     &--single {
       grid-template-columns: minmax(0, 1fr);
@@ -821,13 +821,13 @@ onBeforeUnmount(() => {
     max-width: $viewer-slider-max-width;
     height: $control-size;
     margin: 0;
-    accent-color: $yellow;
+    accent-color: $viewer-accent;
     cursor: pointer;
   }
 
   &__zoom-value {
     min-width: 4ch;
-    color: $cream;
+    color: $viewer-muted;
     font-size: 0.875rem;
     text-align: center;
   }
@@ -838,8 +838,8 @@ onBeforeUnmount(() => {
     justify-content: center;
     gap: $space-4 $space-16;
     padding: $space-8 $space-20;
-    border-top: $border-width solid rgba($sage, 0.3);
-    color: $cream;
+    border-top: $border-width solid rgba($viewer-border, 0.3);
+    color: $viewer-muted;
     font-size: 0.875rem;
     line-height: 1.6;
     overflow-wrap: anywhere;

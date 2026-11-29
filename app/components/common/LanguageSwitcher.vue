@@ -162,7 +162,6 @@ onBeforeUnmount(() => {
 .lang-switcher {
   position: relative;
   flex: none;
-  margin-inline-start: auto;
   color: $green;
 
   &__trigger {
@@ -199,7 +198,7 @@ onBeforeUnmount(() => {
 
   &[open] &__trigger,
   &__trigger:hover {
-    background: rgba($green, 0.08);
+    background: $control-hover;
   }
 
   &[open] &__chevron {
@@ -215,10 +214,10 @@ onBeforeUnmount(() => {
     min-width: min(10rem, calc(100vw - 2 * #{$page-gutter}));
     max-width: calc(100vw - 2 * #{$page-gutter});
     padding: $space-4;
-    border: 1px solid rgba($green, 0.25);
+    border: 1px solid $divider-color;
     border-radius: 4px;
     background: $paper;
-    box-shadow: 0 8px 24px rgba($ink, 0.12);
+    box-shadow: 0 8px 24px rgba($shadow-color, 0.12);
   }
 
   &__list {
@@ -266,6 +265,21 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: $breakpoint-mobile) {
+  .lang-switcher {
+    position: static;
+
+    &__menu {
+      right: calc(#{$page-gutter} + env(safe-area-inset-right, 0px));
+      max-width: calc(
+        100% - 2 *
+          #{$page-gutter} - env(safe-area-inset-left, 0px) - env(
+            safe-area-inset-right,
+            0px
+          )
+      );
+    }
+  }
+
   .lang-switcher__language-icon {
     display: none;
   }

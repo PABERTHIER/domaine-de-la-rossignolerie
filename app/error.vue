@@ -18,6 +18,7 @@
           :alt="t('app.logo_alt')" />
         <span>{{ siteName }}</span>
       </a>
+      <ThemeSwitcher />
     </header>
     <main
       id="error-content"
@@ -55,6 +56,9 @@ const localePath = useLocalePath()
 const site = useSiteConfig()
 const route = useRoute()
 const content = useTemplateRef('content')
+const { theme } = useSiteTheme()
+
+useThemeHead()
 
 const statusCode = computed(() => props.error.status || 500)
 const errorKind = computed(() =>
@@ -96,6 +100,7 @@ useHead(() => ({
   htmlAttrs: {
     lang: localeProperties.value.language,
     dir: localeProperties.value.dir || 'ltr',
+    'data-theme': theme.value ?? undefined,
   },
 }))
 
@@ -133,6 +138,13 @@ async function recover(event: MouseEvent, path: string) {
   &__content {
     max-width: $prose-max-width;
     margin-inline: auto;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-12;
   }
 
   &__brand {

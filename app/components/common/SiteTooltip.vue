@@ -444,11 +444,11 @@ watch(() => route.fullPath, hide)
   width: max-content;
   max-width: min(17.5rem, calc(100vw - #{$space-24}));
   padding: $space-8 $space-12;
-  border: $border-width solid $sage;
+  border: $border-width solid $tooltip-border;
   border-radius: $radius-control;
-  background: $ink;
-  color: $paper;
-  box-shadow: 0 $space-4 $space-12 rgba($ink, 0.2);
+  background: $tooltip-background;
+  color: $tooltip-text;
+  box-shadow: 0 $space-4 $space-12 rgba($tooltip-background, 0.2);
   font-family: $body-font;
   font-size: 0.875rem;
   font-weight: 400;

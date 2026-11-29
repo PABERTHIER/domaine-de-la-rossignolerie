@@ -44,7 +44,7 @@
     },
     "cookies": {
       "title": "Provisional cookie information — Domaine de la Rossignolerie",
-      "description": "Provisional information about the language preference cookie and the services used by this version of the website."
+      "description": "Provisional information about language and appearance preference cookies and the services used by this version of the website."
     },
     "privacy": {
       "title": "Privacy: provisional document — Domaine de la Rossignolerie",
@@ -69,6 +69,13 @@
     "navigation": "Return to the website"
   },
   "components": {
+    "theme_switcher": {
+      "label": "Appearance",
+      "current": "Appearance: {theme}",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
     "layout": {
       "skip": "Skip to main content"
     },
@@ -172,6 +179,10 @@
       },
       "cookies": {
         "title": "Cookies",
+        "appearance": {
+          "title": "Appearance preference",
+          "body": "The website follows your device’s light or dark appearance by default. Choosing Light or Dark in the appearance selector saves your choice in the rossignolerie-theme cookie for 365 days. Choosing System deletes this cookie and follows your device again. You can also delete this cookie in your browser settings."
+        },
         "language": {
           "title": "Language preference",
           "body": "The website uses the i18n_redirected cookie to remember the selected language, with a configured lifetime of 365 days. When you enter through the root address, this preference, or otherwise your browser language, selects French or English; French is the default. Addresses beginning with /fr or /en keep the requested language. You can change language using the website's selector and delete this cookie in your browser settings."

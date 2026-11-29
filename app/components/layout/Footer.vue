@@ -115,7 +115,7 @@ const policies = ['legal', 'cookies', 'privacy'] as const
     align-items: start;
     gap: $space-24 $space-20;
     padding-block: $space-24;
-    border-top: 1px solid rgba($green, 0.25);
+    border-top: 1px solid $divider-color;
   }
 
   &__home,
@@ -159,7 +159,7 @@ const policies = ['legal', 'cookies', 'privacy'] as const
     justify-content: space-between;
     column-gap: $space-8;
     padding-top: $space-8;
-    border-top: 1px solid rgba($green, 0.15);
+    border-top: 1px solid $divider-color;
   }
 
   &__copyright {

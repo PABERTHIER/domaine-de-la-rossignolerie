@@ -100,14 +100,14 @@ useHead(usePageSeo('home'))
     place-items: center;
     min-height: clamp(24rem, 38vw, 35rem);
     text-align: center;
-    color: $paper;
-    background: $ink;
+    color: $hero-text;
+    background: $hero-background;
 
     &::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba($ink, 0.64);
+      background: rgba($hero-background, 0.64);
     }
   }
 
@@ -167,7 +167,8 @@ useHead(usePageSeo('home'))
     }
 
     &:focus-visible .home-page__journey-copy {
-      outline: calc(#{$focus-width} * var(--focus-ring-opacity, 1)) solid $green;
+      outline: calc(#{$focus-width} * var(--focus-ring-opacity, 1)) solid
+        $focus-color;
       outline-offset: -$focus-width;
     }
 

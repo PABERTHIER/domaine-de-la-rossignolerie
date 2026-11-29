@@ -44,7 +44,7 @@
     },
     "cookies": {
       "title": "Informations provisoires sur les cookies — Domaine de la Rossignolerie",
-      "description": "Présentation provisoire du cookie de préférence linguistique et des services utilisés par cette version du site."
+      "description": "Présentation provisoire des cookies de préférence linguistique et d’apparence et des services utilisés par cette version du site."
     },
     "privacy": {
       "title": "Confidentialité : document provisoire — Domaine de la Rossignolerie",
@@ -69,6 +69,13 @@
     "navigation": "Revenir sur le site"
   },
   "components": {
+    "theme_switcher": {
+      "label": "Apparence",
+      "current": "Apparence : {theme}",
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
     "layout": {
       "skip": "Aller au contenu principal"
     },
@@ -172,6 +179,10 @@
       },
       "cookies": {
         "title": "Cookies",
+        "appearance": {
+          "title": "Préférence d’apparence",
+          "body": "Le site suit par défaut l’apparence claire ou sombre de votre appareil. Si vous choisissez Clair ou Sombre dans le sélecteur d’apparence, le cookie rossignolerie-theme mémorise ce choix pendant 365 jours. Choisir Système supprime ce cookie et rétablit le suivi de votre appareil. Vous pouvez aussi supprimer ce cookie dans les paramètres de votre navigateur."
+        },
         "language": {
           "title": "Préférence linguistique",
           "body": "Le site utilise le cookie i18n_redirected pour mémoriser la langue choisie, avec une durée configurée de 365 jours. À l'entrée du site par l'adresse racine, cette préférence, ou à défaut la langue du navigateur, permet de choisir entre le français et l'anglais ; le français est la langue par défaut. Les adresses commençant par /fr ou /en conservent la langue demandée. Vous pouvez changer de langue avec le sélecteur du site et supprimer ce cookie dans les réglages de votre navigateur."

@@ -25,11 +25,19 @@ Use blank lines between declaration groups, nested visual sections and media ove
 Preserve public component classes and transition state names during style-only cleanup.
 Avoid mechanical class renaming, arbitrary nesting limits or broad breakpoint conversions unrelated to the task.
 Reuse actual tokens and inspect their values instead of assuming a token list from another implementation.
+Sass tokens are injected by `nuxt.config.ts`; use them without repeating the variables import in every component.
+Prefer the existing color, typography and breakpoint variables.
+Keep CSS-free aliases such as `$paper`, `$green` and `$ink` in `variables.scss`, pointing to semantic runtime colors where appropriate.
+Define light colors first in `default.scss`, followed by the `dark-colors` mixin, explicit dark selector and device-preference fallback for roots without `data-theme`.
+Use fixed role tokens for image overlays, story panels, tooltips and the photo viewer so shared theme aliases do not change their intended contrast.
+The appearance selector retains its existing component-owned semantic color usage.
 Keep CSS-emitting sheets out of repeated token injection and do not introduce a parallel styling framework.
 
 ## Responsive Acceptance
 
 Reflow panels, wine selectors, form fields and longer English labels without shrinking essential text or hiding functionality.
+Keep the header on one row while its brand and action groups fit; let CSS wrap the groups, center the brand on its own row and wrap action controls again when needed.
+Do not add viewport measurements or a fixed mobile split breakpoint for that layout.
 Preserve complete bottle proportions and full-photo detail access; use [winery-assets](../../.agents/skills/winery-assets/SKILL.md) for delivery decisions.
 Let prose determine section height and use content-appropriate fluid containers.
 Keep the browser's preferred root text size and allow browser zoom.

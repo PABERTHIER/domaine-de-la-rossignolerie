@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
     }
 
     &:hover {
-      background: rgba($green, 0.08);
+      background: $control-hover;
     }
   }
 
@@ -182,9 +182,9 @@ onBeforeUnmount(() => {
     padding: $space-12 $page-gutter $space-20;
     padding-inline: calc(#{$page-gutter} + env(safe-area-inset-left, 0px))
       calc(#{$page-gutter} + env(safe-area-inset-right, 0px));
-    border-bottom: 1px solid rgba($green, 0.25);
+    border-bottom: 1px solid $divider-color;
     background: $cream;
-    box-shadow: 0 8px 16px rgba($ink, 0.1);
+    box-shadow: 0 8px 16px rgba($shadow-color, 0.1);
     visibility: hidden;
     opacity: 0;
     transform: translateY(-$space-8);
