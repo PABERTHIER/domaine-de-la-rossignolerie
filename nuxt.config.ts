@@ -46,7 +46,6 @@ export default defineNuxtConfig({
           name: 'apple-mobile-web-app-title',
           content: siteName,
         },
-        { name: 'theme-color', content: '#285a5b' },
       ],
       templateParams: {
         separator: '-',
@@ -117,6 +116,9 @@ export default defineNuxtConfig({
         'lucide:chevron-down',
         'lucide:languages',
         'lucide:menu',
+        'lucide:monitor',
+        'lucide:moon',
+        'lucide:sun',
         'lucide:minus',
         'lucide:plus',
         'lucide:shrink',

@@ -53,13 +53,13 @@
   align-items: center;
   justify-content: center;
   padding: $space-12 1.3rem;
-  color: $paper;
+  color: $action-text;
   background: $vine;
   text-decoration: none;
   transition: background-color $transition-ui;
 
   &:hover {
-    background: $ink;
+    background: $action-hover;
   }
 }
 

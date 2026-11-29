@@ -88,8 +88,8 @@ useHead(usePageSeo('about'))
   &__story {
     margin-top: clamp(24px, 3vw, 48px);
     padding: clamp(32px, 6vw, 80px) clamp(20px, 4vw, 64px);
-    color: $paper;
-    background: $vine;
+    color: $story-text;
+    background: $story-background;
     text-align: center;
 
     h2 {

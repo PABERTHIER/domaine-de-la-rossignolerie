@@ -11,21 +11,24 @@ Use installed capabilities rather than assuming a helper exists because another 
 
 ## Existing Building Blocks
 
-| Concern              | Current source                                                                      | Contract                                                                    |
-| -------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Business data        | [site.ts](../../../app/data/site.ts)                                                | Stable estate/team identities and supplied contact/profile destinations     |
-| Page shell           | [default.vue](../../../app/layouts/default.vue)                                     | Skip link, header, focusable main, footer and SiteTooltip                   |
-| Smooth scroll        | [smooth-scroll.client.ts](../../../app/plugins/smooth-scroll.client.ts)             | `$lenis` plus `$waitForScrollPosition(top)`                                 |
-| Overlay coordination | [overlay-scroll-lock.client.ts](../../../app/plugins/overlay-scroll-lock.client.ts) | Acquire/release independent leases and await `whenUnlocked()`               |
-| Route scroll         | [router.options.ts](../../../app/router.options.ts)                                 | Saved-position priority, safe anchor decoding and sticky-header clearance   |
-| Completed focus      | [navigation-focus.client.ts](../../../app/plugins/navigation-focus.client.ts)       | `main-content`/hash target, stale-request cancellation and tabindex cleanup |
-| Messages             | [locales](../../../i18n/locales/)                                                   | `app`, `components`, `pages`, `pictures`, `seo`, `error`, `miscellaneous`   |
+| Concern              | Current source                                                                                                     | Contract                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Business data        | [site.ts](../../../app/data/site.ts)                                                                               | Stable estate/team identities and supplied contact/profile destinations     |
+| Page shell           | [default.vue](../../../app/layouts/default.vue)                                                                    | Skip link, header, focusable main, footer and SiteTooltip                   |
+| Smooth scroll        | [smooth-scroll.client.ts](../../../app/plugins/smooth-scroll.client.ts)                                            | `$lenis` plus `$waitForScrollPosition(top)`                                 |
+| Overlay coordination | [overlay-scroll-lock.client.ts](../../../app/plugins/overlay-scroll-lock.client.ts)                                | Acquire/release independent leases and await `whenUnlocked()`               |
+| Route scroll         | [router.options.ts](../../../app/router.options.ts)                                                                | Saved-position priority, safe anchor decoding and sticky-header clearance   |
+| Completed focus      | [navigation-focus.client.ts](../../../app/plugins/navigation-focus.client.ts)                                      | `main-content`/hash target, stale-request cancellation and tabindex cleanup |
+| Messages             | [locales](../../../i18n/locales/)                                                                                  | `app`, `components`, `pages`, `pictures`, `seo`, `error`, `miscellaneous`   |
+| Appearance           | [useSiteTheme](../../../app/composables/useSiteTheme.ts), [useThemeHead](../../../app/composables/useThemeHead.ts) | Shared nullable preference and reactive browser theme-color metadata        |
 
 Plugin dependency names order smooth scrolling before overlay coordination and focus.
 The [default layout](../../../app/layouts/default.vue) owns `main-content`; page SFCs must not render nested main landmarks.
 Use [useOverlayScrollLock](../../../app/composables/useOverlayScrollLock.ts) to acquire an automatically disposed overlay lease and [useNativeMediaQuery](../../../app/composables/useNativeMediaQuery.ts) for cleaned-up browser queries with stable SSR state.
 The [SEO helper](../../../app/composables/usePageSeo.ts), [typed registry](../../../app/data/seo.ts) and root [app.vue](../../../app/app.vue) keep page metadata separate from locale head ownership.
 Keep internal plugin resources app-owned and release them on unmount.
+Use `useSiteTheme()` for shared theme state and cookie persistence; `null` follows the device and selecting it removes the saved cookie.
+Both the app and independent error shell call `useThemeHead()` and omit `data-theme` when the shared theme is null.
 
 ## Components And State
 
@@ -82,6 +85,10 @@ Accepting a delivery request is distinct from actual inbox arrival.
 Use isolated transports and test data for routine verification.
 
 ## Select Additional Guidance
+
+Sass variables are injected through Vite; use tokens from [variables.scss](../../../app/styles/variables.scss) without repeating its import.
+Page/component rules stay scoped; `default.scss` holds light runtime colors, the dark-color mixin and base rules, `keyframes.scss` shared animations and `shared.scss` reusable classes.
+Keep the existing appearance-selector presentation and its component-owned semantic colors.
 
 | Concern                         | Guidance                                                                                                                            |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |

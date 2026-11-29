@@ -1,12 +1,35 @@
 // colors
-$paper: #fffdfb;
-$cream: #dbdad0;
-$green: #285a5b;
-$vine: #075f47;
-$ink: #0d2120;
-$sage: #b3bfb0;
-$yellow: #ffb84d;
-$contact-error: #8b1e1e;
+$paper: var(--color-surface);
+$cream: var(--color-secondary);
+$green: var(--color-accent);
+$vine: var(--color-action);
+$ink: var(--color-text);
+$sage: var(--color-wine);
+$yellow: var(--color-feature);
+$contact-error: var(--color-error);
+$border-color: var(--color-border);
+$divider-color: var(--color-divider);
+$control-hover: var(--color-hover);
+$input-background: var(--color-input);
+$action-text: var(--color-on-action);
+$action-hover: var(--color-action-hover);
+$focus-color: var(--color-focus);
+$tooltip-background: var(--color-tooltip-background);
+$tooltip-text: var(--color-tooltip-text);
+$tooltip-border: var(--color-tooltip-border);
+
+// fixed feature and overlay colors
+$shadow-color: #0d2120;
+$hero-background: #0d2120;
+$hero-text: #fffdfb;
+$story-background: #075f47;
+$story-text: #fffdfb;
+$viewer-background: #0d2120;
+$viewer-text: #fffdfb;
+$viewer-muted: #dbdad0;
+$viewer-border: #b3bfb0;
+$viewer-accent: #ffb84d;
+$viewer-control: #285a5b;
 $viewer-surface: #183b39;
 $viewer-control-hover: #356c69;
 
@@ -41,9 +64,9 @@ $viewer-zoom-max-width: 500px;
 $viewer-slider-max-width: 200px;
 $viewer-compact-width: 480px;
 $short-viewport-height: 480px;
-$viewer-skeleton-base: $green;
-$viewer-skeleton-highlight: $ink;
-$viewer-skeleton-text: $paper;
+$viewer-skeleton-base: $viewer-control;
+$viewer-skeleton-highlight: $viewer-background;
+$viewer-skeleton-text: $viewer-text;
 
 // borders and focus
 $focus-width: 3px;

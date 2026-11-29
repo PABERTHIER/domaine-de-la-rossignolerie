@@ -1,3 +1,60 @@
+// Runtime colors share the existing Sass palette
+// Photograph overlays, story panels and the photo viewer retain their fixed palette
+:root {
+  color-scheme: light;
+  --color-surface: #fffdfb;
+  --color-secondary: #dbdad0;
+  --color-wine: #b3bfb0;
+  --color-feature: #ffb84d;
+  --color-text: #0d2120;
+  --color-accent: #285a5b;
+  --color-border: #285a5b;
+  --color-divider: rgb(40 90 91 / 25%);
+  --color-hover: rgb(40 90 91 / 8%);
+  --color-input: rgb(255 253 251 / 55%);
+  --color-action: #075f47;
+  --color-on-action: #fffdfb;
+  --color-action-hover: #0d2120;
+  --color-error: #8b1e1e;
+  --color-focus: #285a5b;
+  --color-tooltip-background: #0d2120;
+  --color-tooltip-text: #fffdfb;
+  --color-tooltip-border: #b3bfb0;
+}
+
+@mixin dark-colors {
+  color-scheme: dark;
+  --color-surface: #0d2120;
+  --color-secondary: #183330;
+  --color-wine: #23433c;
+  --color-feature: #3d321f;
+  --color-text: #f3eee3;
+  --color-accent: #bad5cc;
+  --color-border: #668c80;
+  --color-divider: #45665c;
+  --color-hover: rgb(186 213 204 / 10%);
+  --color-input: #142b27;
+  --color-action: #9fcab6;
+  --color-on-action: #102923;
+  --color-action-hover: #c1dfd1;
+  --color-error: #ffb8a7;
+  --color-focus: #ffd18c;
+  --color-tooltip-background: #fffdfb;
+  --color-tooltip-text: #0d2120;
+  --color-tooltip-border: #ffb84d;
+}
+
+:root[data-theme='dark'] {
+  @include dark-colors;
+}
+
+// Also respect the OS preference before scripting and when JS is disabled
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-colors;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -5,7 +62,6 @@
 }
 
 html {
-  color-scheme: light;
   color: $ink;
   background: $paper;
   font-family: $body-font;
@@ -77,7 +133,7 @@ button {
 }
 
 :focus-visible {
-  outline: $focus-width solid $green;
+  outline: $focus-width solid $focus-color;
   outline-offset: $focus-offset;
 }
 

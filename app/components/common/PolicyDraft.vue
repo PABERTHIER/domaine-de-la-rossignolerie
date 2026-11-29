@@ -33,7 +33,7 @@ const { t } = useI18n()
 
 const sections = {
   legal: ['identity', 'hosting'],
-  cookies: ['language', 'services'],
+  cookies: ['language', 'appearance', 'services'],
   privacy: ['enquiries', 'protection', 'review'],
 } as const
 </script>

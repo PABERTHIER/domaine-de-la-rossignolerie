@@ -18,6 +18,8 @@ Read the nearest implementation and current configuration before choosing an abs
   Preserve one of each per rendered page and keep the skip-link target usable.
 - Keep browser globals and DOM access in mounted hooks, event handlers or client integrations.
   Preserve stable SSR markup, per-request state and cleanup of added resources.
+- Use `useSiteTheme()` for shared nullable theme state and cookie persistence, and `useThemeHead()` for reactive browser theme-color metadata.
+  Both the app and independent error shell own their theme attribute and call the head helper; `null` omits `data-theme` and follows the device in CSS.
 - Derive translated script-side collections and metadata reactively.
   Keep tab selection, menu expansion and viewer position separate from translated strings.
 - Use locale-aware internal destinations and preserve equivalent-page language switching.

@@ -137,7 +137,7 @@ useHead(usePageSeo('wines'))
     overflow-wrap: anywhere;
 
     &[aria-selected='true'] {
-      border-bottom-color: $vine;
+      border-bottom-color: $green;
       background: $sage;
       font-weight: 700;
     }
