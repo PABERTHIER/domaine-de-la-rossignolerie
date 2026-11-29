@@ -1,36 +1,42 @@
 <template>
   <div ref="root" class="photo-grid">
-    <a
+    <figure
       v-for="(photo, index) in photos"
       :key="photo"
-      class="photo-grid__link"
-      :href="media[photo].src"
-      :data-photo-src="media[photo].src"
-      :data-tooltip="
-        t('components.photo_grid.open', {
-          caption: t(`pictures.${photo}.title`),
-        })
-      "
-      :aria-label="
-        t('components.photo_grid.open', {
-          caption: t(`pictures.${photo}.title`),
-        })
-      "
-      @click="openPhoto($event, index)">
-      <span class="photo-grid__frame">
-        <Image
-          class="photo-grid__image"
-          :src="media[photo].src"
-          :alt="t(`pictures.${photo}.title`)"
-          :sizes="sizes"
-          :priority="priority && index === 0"
-          @load="scheduleParallax"
-          @error="scheduleParallax" />
-      </span>
-      <span class="photo-grid__enlarge" aria-hidden="true">
-        <Icon name="lucide:plus" class="photo-grid__enlarge-icon" />
-      </span>
-    </a>
+      class="photo-grid__item">
+      <a
+        class="photo-grid__link"
+        :href="media[photo].src"
+        :data-photo-src="media[photo].src"
+        :data-tooltip="
+          t('components.photo_grid.open', {
+            caption: t(`pictures.${photo}.title`),
+          })
+        "
+        :aria-label="
+          t('components.photo_grid.open', {
+            caption: t(`pictures.${photo}.title`),
+          })
+        "
+        @click="openPhoto($event, index)">
+        <span class="photo-grid__frame">
+          <Image
+            class="photo-grid__image"
+            :src="media[photo].src"
+            :alt="t(`pictures.${photo}.title`)"
+            :sizes="sizes"
+            :priority="priority && index === 0"
+            @load="scheduleParallax"
+            @error="scheduleParallax" />
+        </span>
+        <span class="photo-grid__enlarge" aria-hidden="true">
+          <Icon name="lucide:plus" class="photo-grid__enlarge-icon" />
+        </span>
+      </a>
+      <figcaption v-if="captions" class="photo-grid__caption">
+        {{ t(`pictures.${photo}.title`) }}
+      </figcaption>
+    </figure>
   </div>
   <PhotoViewer
     v-if="viewerImage"
@@ -49,11 +55,13 @@ import type { ImageSource } from '~/types/image'
 const {
   photos,
   title,
+  captions = false,
   priority = false,
   sizes = '(min-width: 768px) 45vw, 100vw',
 } = defineProps<{
   photos: readonly (keyof typeof media)[]
   title: string
+  captions?: boolean
   priority?: boolean
   sizes?: string
 }>()
@@ -235,6 +243,11 @@ onBeforeUnmount(stopParallax)
   display: grid;
   gap: $space-16;
 
+  &__item {
+    min-width: 0;
+    margin: 0;
+  }
+
   &__link {
     position: relative;
     display: block;
@@ -251,6 +264,10 @@ onBeforeUnmount(stopParallax)
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  &__caption {
+    margin-top: $space-8;
   }
 
   &__enlarge {
