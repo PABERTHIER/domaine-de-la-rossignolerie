@@ -2,8 +2,18 @@
   <div
     ref="root"
     class="photo-grid"
-    :class="{ 'photo-grid--natural': naturalAspect }">
-    <div v-for="row in rows" :key="row[0]?.photo" class="photo-grid__row">
+    :class="{
+      'photo-grid--natural': naturalAspect,
+      'photo-grid--single': naturalAspect && photos.length === 1,
+    }">
+    <div
+      v-for="row in rows"
+      :key="row[0]?.photo"
+      class="photo-grid__row"
+      :class="{
+        'photo-grid__row--trailing':
+          naturalAspect && row.length === 1 && photos.length > 1,
+      }">
       <figure
         v-for="{ photo, index, ratio, imageSizes } in row"
         :key="photo"
@@ -120,10 +130,13 @@ const rows = computed(() => {
   return groups.map(group => {
     const total = group.reduce((sum, item) => sum + item.ratio, 0)
 
+    const desktopWidth =
+      group.length === 1 ? (items.length === 1 ? '30rem' : '50vw') : undefined
+
     return group.map(item => ({
       ...item,
       imageSizes: naturalAspect
-        ? `(min-width: 768px) ${Math.ceil((item.ratio / total) * 100)}vw, 100vw`
+        ? `(min-width: 768px) ${desktopWidth ?? `${Math.ceil((item.ratio / total) * 100)}vw`}, 100vw`
         : sizes,
     }))
   })
@@ -400,6 +413,20 @@ onBeforeUnmount(stopParallax)
 
     &--natural &__item {
       flex: var(--photo-grid-ratio) 1 0;
+    }
+
+    &--single {
+      width: 100%;
+      max-width: 30rem;
+      margin-inline: auto;
+    }
+
+    &--single &__item {
+      flex-grow: 1;
+    }
+
+    &--natural &__row--trailing &__item {
+      flex: 0 1 calc((100% - #{$space-16}) / 2);
     }
   }
 
