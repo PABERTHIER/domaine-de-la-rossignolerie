@@ -128,6 +128,48 @@ The focus destination and shell landmark ID must agree; inspect their actual con
 The default layout mounts `SiteTooltip`; use localized `data-tooltip` text on controls that benefit from supplemental mouse-hover and keyboard-focus hints.
 Keep accessible names and essential actions understandable on touch without tooltips; avoid adding hints to already clear text links or photo tiles.
 
+## Public Assets And Fonts
+
+The active public collection includes 112 responsive WebP variants, a WebP sharing image, PNG favicon and two font-license notices.
+The [media manifest](app/data/media.json) records 40 stable image identities and their supplied variants, including actual widths and byte counts.
+The [dimension catalog](app/data/imageDimensions.ts) contains the measured dimensions of all 114 active public images.
+
+Images are grouped by their role, with each image's responsive sizes kept together.
+
+| Folder                                                  | Contents                                                      |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| [Brand](public/images/brand/)                           | Bird mark variants                                            |
+| [Home](public/images/home/)                             | Homepage hero and estate, wine and visit panels               |
+| [Estate](public/images/estate/)                         | Estate history photograph and `team/` portraits               |
+| [Contact](public/images/contact/)                       | Contact-page photograph                                       |
+| [Wines](public/images/wines/)                           | Bottle variants                                               |
+| [Gallery](public/images/gallery/)                       | `spring/`, `vineyards/`, `renovation/` and `chenin/` projects |
+| [Gallery highlights](public/images/gallery/highlights/) | Homepage photo sequence outside the named projects            |
+| [Sharing](public/images/sharing/)                       | Social sharing artwork                                        |
+
+Shared photos use the same file across pages, project covers, viewers and metadata.
+Folder names follow stable content roles and project IDs rather than translated display titles.
+
+Gallery project filenames use the project ID, a two-digit image number and the pixel width, such as `chenin01-480.webp` or `vineyards10-960.webp`.
+Keep assigned image numbers and filenames stable when adding photographs; explicit gallery arrays control presentation order.
+Standalone highlights use descriptive names such as `vineyard-hills-480.webp`.
+Use the image filename stem before its width suffix as the media ID, such as `chenin01`, `spring01` or `vineyard-hills`.
+Use that same ID in the [media manifest](app/data/media.json), gallery arrays, `pictures.<media-id>` locale keys and SEO image alternatives.
+Resolve responsive file paths from the manifest and preserve the explicit ordered arrays in [gallery.ts](app/data/gallery.ts).
+When an image identity changes, update both locales, data, metadata and every literal or generated consumer together.
+
+Preserve filename casing, aspect ratios and project ordering.
+Use public assets through `/images/...` or `/favicon.png`, without a `/public` or locale prefix.
+Preserve complete bottle proportions and full-photo detail access.
+Responsive CSS alone does not reduce downloaded bytes; use the actual variants and accurate `sizes` where appropriate.
+SEO pixel dimensions describe the served file rather than the original source or a CSS display size.
+
+Nuxt Fonts owns font loading.
+Do not add a duplicate remote stylesheet or per-family loading packages.
+The [Oswald](public/licenses/oswald.txt) and [Roboto](public/licenses/roboto.txt) notices accompany the locally distributed font files.
+Keep license notices with redistributed assets, and verify real MIME types and local HTTP requests after build/generation.
+Use [winery-assets](.agents/skills/winery-assets/SKILL.md) for asset work.
+
 ## Routes And Page Workflow
 
 French and English routes use `/fr` and `/en` through Nuxt I18n's `prefix` strategy.

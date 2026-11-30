@@ -11,7 +11,10 @@ Use the [content naming map](../i18n/references/content-naming.md) for picture a
 
 ## Identity And Provenance
 
-Preserve original filenames/casing, stable identities and curated photo order unless a deliberate change is required.
+Preserve existing descriptive filenames and casing, stable media IDs and curated photo order unless the requested scope requires a deliberate change.
+Use the folder structure and filename convention in [Public Assets And Fonts](../../../AGENTS.md#public-assets-and-fonts) when adding images.
+Use the image filename stem before its width suffix as its media ID and translated picture key; resolve responsive paths through the media manifest.
+When renaming an image identity, update both locales, gallery arrays, metadata and all literal or generated consumers together.
 Do not infer people, dates, locations or image rights from filenames alone.
 Keep original evidence unchanged and generate derivatives separately when the task requires them.
 For generated outputs, retain source identity, original dimensions, crop context and a verifiable relationship to the original.

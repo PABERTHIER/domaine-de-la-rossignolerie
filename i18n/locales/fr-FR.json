@@ -321,9 +321,6 @@
     "hero": {
       "title": "Les vignes du Domaine de la Rossignolerie"
     },
-    "social": {
-      "title": "Les vignes du Domaine de la Rossignolerie en Anjou"
-    },
     "history": {
       "title": "Les rangs de vignes du domaine"
     },
@@ -342,77 +339,80 @@
     "cellar": {
       "title": "Le caveau du domaine"
     },
+    "vineyard-hills": {
+      "title": "Vue du vignoble et des coteaux"
+    },
     "pruned-vines": {
       "title": "Vigne de Chenin taillée court"
     },
-    "photo-1": {
-      "title": "Le bâtiment du domaine avant les travaux de bardage"
-    },
-    "photo-2": {
-      "title": "Le caveau après la pose du bardage en bois"
-    },
-    "photo-3": {
-      "title": "Les rangs de vignes au soleil"
-    },
-    "photo-6": {
-      "title": "Le feuillage des vignes au soleil"
-    },
-    "photo-9": {
-      "title": "Un chemin entre deux rangs de vignes"
-    },
-    "photo-10": {
-      "title": "Vue du vignoble et des coteaux"
-    },
-    "photo-11": {
-      "title": "Le vignoble et le paysage au loin"
-    },
-    "photo-14": {
-      "title": "Les travaux de bardage du caveau"
-    },
-    "photo-16": {
-      "title": "La vigne et ses feuilles éclairées par le soleil"
-    },
-    "photo-18": {
-      "title": "Les couches de terre révélées par la fosse pédologique"
-    },
-    "photo-24": {
-      "title": "Observation du sol dans une fosse au milieu des vignes"
-    },
-    "photo-25": {
-      "title": "Les rangs de vignes sur le coteau du domaine"
-    },
-    "photo-26": {
-      "title": "Une grappe de Chenin sur la vigne"
-    },
-    "photo-27": {
-      "title": "Les vignes sous la lumière du soleil"
-    },
-    "photo-29": {
-      "title": "Les ruches dans l'herbe près du domaine"
-    },
-    "photo-30": {
-      "title": "La lumière du soleil entre les rangs de vignes"
-    },
-    "photo-31": {
-      "title": "Examen de la terre extraite de la fosse pédologique"
-    },
-    "photo-34": {
-      "title": "Une allée de vignes bordée d'arbres"
-    },
-    "photo-35": {
-      "title": "La nouvelle façade en bois du caveau"
-    },
-    "photo-37": {
-      "title": "Le bâtiment du domaine pendant son aménagement"
-    },
-    "photo-38": {
-      "title": "Les différents horizons du sol du domaine"
-    },
-    "photo-40": {
+    "spring01": {
       "title": "Deux nichoirs installés dans un arbre"
     },
-    "photo-41": {
+    "spring02": {
+      "title": "Observation du sol dans une fosse au milieu des vignes"
+    },
+    "spring03": {
+      "title": "Examen de la terre extraite de la fosse pédologique"
+    },
+    "spring04": {
+      "title": "Les différents horizons du sol du domaine"
+    },
+    "spring05": {
+      "title": "Les couches de terre révélées par la fosse pédologique"
+    },
+    "spring06": {
+      "title": "Les ruches dans l'herbe près du domaine"
+    },
+    "vineyards01": {
+      "title": "Les rangs de vignes au soleil"
+    },
+    "vineyards02": {
+      "title": "Le vignoble et le paysage au loin"
+    },
+    "vineyards03": {
+      "title": "Une allée de vignes bordée d'arbres"
+    },
+    "vineyards04": {
+      "title": "Les rangs de vignes sur le coteau du domaine"
+    },
+    "vineyards05": {
+      "title": "Un chemin entre deux rangs de vignes"
+    },
+    "vineyards06": {
       "title": "Les vignes du domaine devant les arbres"
+    },
+    "vineyards07": {
+      "title": "La lumière du soleil entre les rangs de vignes"
+    },
+    "vineyards08": {
+      "title": "La vigne et ses feuilles éclairées par le soleil"
+    },
+    "vineyards09": {
+      "title": "Le feuillage des vignes au soleil"
+    },
+    "vineyards10": {
+      "title": "Les vignes sous la lumière du soleil"
+    },
+    "renovation01": {
+      "title": "La nouvelle façade en bois du caveau"
+    },
+    "renovation02": {
+      "title": "Le bâtiment du domaine avant les travaux de bardage"
+    },
+    "renovation03": {
+      "title": "Les travaux de bardage du caveau"
+    },
+    "renovation04": {
+      "title": "Le bâtiment du domaine pendant son aménagement"
+    },
+    "renovation05": {
+      "title": "Le caveau après la pose du bardage en bois"
+    },
+    "chenin01": {
+      "title": "Une grappe de Chenin sur la vigne"
+    },
+    "social": {
+      "title": "Les vignes du Domaine de la Rossignolerie en Anjou"
     }
   }
 }
