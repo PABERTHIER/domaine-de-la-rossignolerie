@@ -135,21 +135,11 @@ Rendered heading/body rules select the families; inspect computed styles and act
 
 ## Public Assets And Fonts
 
-The public collection includes 112 WebP variants, the JPEG sharing image, PNG favicon and two font-license notices.
-The [media manifest](app/data/media.json) records 40 stable image identities and their supplied variants, including actual widths and byte counts.
-The [dimension catalog](app/data/imageDimensions.ts) contains the measured dimensions of all 114 public images.
+The [media manifest](app/data/media.json) defines image identities and responsive sources; the [dimension catalog](app/data/imageDimensions.ts) records measured file dimensions.
+Image organization, naming and preservation rules live in [AGENTS.md](AGENTS.md#public-assets-and-fonts).
 
-Keep original filenames, casing, aspect ratios and project ordering.
-Use public assets through `/images/...` or `/favicon.png`, without a `/public` or locale prefix.
-Preserve complete bottle proportions and full-photo detail access.
-Responsive CSS alone does not reduce downloaded bytes; use the actual variants and accurate `sizes` where appropriate.
-SEO pixel dimensions describe the served file rather than the original source or a CSS display size.
-
-Nuxt Fonts owns font loading.
-Do not add a duplicate remote stylesheet or per-family loading packages.
-The [Oswald](public/licenses/oswald.txt) and [Roboto](public/licenses/roboto.txt) notices accompany the locally distributed font files.
-Keep license notices with redistributed assets, and verify real MIME types and local HTTP requests after build/generation.
-Use [winery-assets](.agents/skills/winery-assets/SKILL.md) for asset work.
+Nuxt Fonts resolves Oswald and Roboto at build time and emits locally served font files.
+The [Oswald](public/licenses/oswald.txt) and [Roboto](public/licenses/roboto.txt) license notices are included in `public/licenses/`.
 
 ## Deploy On Vercel
 

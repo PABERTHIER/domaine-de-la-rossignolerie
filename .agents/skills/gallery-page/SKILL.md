@@ -30,8 +30,10 @@ Resolve stable project ID, supplied French title, English equivalent, actual med
 Preserve the four supplied project identities and their curated order; do not sort by date or filename.
 Keep a missing optional description absent instead of inventing a story.
 Project display dates do not establish upload or modification timestamps.
-Check exact filename casing, irregular sequences and missing numbers before constructing an image array.
-Do not assume every `photo-<number>` exists or insert a cover twice because source data repeats it.
+Resolve each stable image ID through the [media manifest](../../../app/data/media.json) and verify the referenced file exists with exact path casing.
+Use the explicit image arrays in [gallery.ts](../../../app/data/gallery.ts) for project and homepage photo order; do not construct numeric ranges or sort by filename.
+Match each media ID and translated picture key to the image filename stem before its width suffix, following [Public Assets And Fonts](../../../AGENTS.md#public-assets-and-fonts).
+Include a cover only where it appears in the curated image list; repeated source data does not justify adding it twice.
 Resolve actual route names and Unicode slugs from the relevant source rather than deriving them from the display title.
 Continue independent work when an optional fact is unresolved; report a missing source that prevents the requested result.
 

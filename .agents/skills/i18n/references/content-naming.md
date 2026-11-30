@@ -43,10 +43,13 @@ Choose an explicit equivalent-page mapping when changing localized project paths
 
 ## Picture And Control Keys
 
-Image alternatives use `pictures.<media-id>.title`; the sharing JPEG uses `pictures.social.title`.
+Image alternatives use `pictures.<media-id>.title`.
 
-`pictures` retains stable media IDs such as `home-estate`, `pruned-vines` and `photo-40`.
-The hyphens are part of those existing identities and do not justify renaming the assets or deriving a numbered range.
+`pictures` uses media IDs matching the image filename stem before its width suffix, such as `pruned-vines`, `spring01`, `chenin01` and `vineyard-hills`.
+For example, `media.chenin01.src` points to `/images/gallery/chenin/chenin01-1080.webp`, and its image alternative is `pictures.chenin01.title`.
+Preserve these IDs once assigned; rename them together in the manifest, both locales, gallery arrays, metadata and every literal or generated consumer when the requested scope requires it.
+Resolve actual paths from the [media manifest](../../../../app/data/media.json) and preserve the explicit photo order in [gallery.ts](../../../../app/data/gallery.ts).
+Use the [public asset naming convention](../../../../AGENTS.md#public-assets-and-fonts) when adding files; do not generate numeric ranges or infer paths from translated titles.
 Wine bottle alternatives are `pages.wines.items.<id>.alt`.
 Project descriptions may be empty where no authored description was supplied; do not fill them with invented text.
 Use `components.photo_viewer.*` for viewer actions and `components.gallery_project.*` for the return link and project navigation.

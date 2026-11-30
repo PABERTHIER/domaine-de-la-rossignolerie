@@ -41,7 +41,7 @@ export function usePageSeo(page: PageName) {
     ogType: 'website',
     ogImage: image,
     ogImageAlt: imageAlt,
-    ogImageType: pageData.image.endsWith('.webp') ? 'image/webp' : 'image/jpeg',
+    ogImageType: 'image/webp',
     ogImageWidth: imageWidth,
     ogImageHeight: imageHeight,
     twitterCard: 'summary_large_image',

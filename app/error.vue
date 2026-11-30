@@ -12,7 +12,7 @@
         @click="recover($event, homePath)">
         <img
           class="error-page__logo"
-          src="/images/bird-320.webp"
+          src="/images/brand/bird-320.webp"
           :width="logoWidth"
           :height="logoHeight"
           :alt="t('app.logo_alt')" />
@@ -82,7 +82,7 @@ const description = computed(
 const homePath = computed(() => localePath('/'))
 const winesPath = computed(() => localePath('/wines'))
 
-const [logoWidth, logoHeight] = imageDimensions['/images/bird-320.webp']
+const [logoWidth, logoHeight] = imageDimensions['/images/brand/bird-320.webp']
 const imagePath = pageSeo.home.image
 const [imageWidth, imageHeight] = imageDimensions[imagePath]
 
@@ -102,7 +102,7 @@ useSeoMeta({
   ogLocale: () => localeProperties.value.language?.replace('-', '_'),
   ogImage: () => new URL(imagePath, site.url).href,
   ogImageAlt: () => t(pageSeo.home.imageAlt),
-  ogImageType: imagePath.endsWith('.webp') ? 'image/webp' : 'image/jpeg',
+  ogImageType: 'image/webp',
   ogImageWidth: imageWidth,
   ogImageHeight: imageHeight,
   twitterCard: 'summary_large_image',

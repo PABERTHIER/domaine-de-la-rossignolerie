@@ -321,9 +321,6 @@
     "hero": {
       "title": "The vineyards of Domaine de la Rossignolerie"
     },
-    "social": {
-      "title": "Vineyards at Domaine de la Rossignolerie in Anjou"
-    },
     "history": {
       "title": "Rows of vines at the estate"
     },
@@ -342,77 +339,80 @@
     "cellar": {
       "title": "The estate cellar"
     },
+    "vineyard-hills": {
+      "title": "A view across the vineyard and hills"
+    },
     "pruned-vines": {
       "title": "Short-pruned Chenin vines"
     },
-    "photo-1": {
-      "title": "The estate building before the cladding work"
-    },
-    "photo-2": {
-      "title": "The cellar after the timber cladding was fitted"
-    },
-    "photo-3": {
-      "title": "Rows of vines in the sunshine"
-    },
-    "photo-6": {
-      "title": "Vine leaves in the sunshine"
-    },
-    "photo-9": {
-      "title": "A path between two rows of vines"
-    },
-    "photo-10": {
-      "title": "A view across the vineyard and hills"
-    },
-    "photo-11": {
-      "title": "The vineyard with the landscape beyond"
-    },
-    "photo-14": {
-      "title": "Cladding work at the cellar"
-    },
-    "photo-16": {
-      "title": "Sunlit leaves on the vines"
-    },
-    "photo-18": {
-      "title": "Soil layers revealed by the soil pit"
-    },
-    "photo-24": {
-      "title": "Examining the soil in a pit among the vines"
-    },
-    "photo-25": {
-      "title": "Rows of vines on the estate hillside"
-    },
-    "photo-26": {
-      "title": "A bunch of Chenin grapes on the vine"
-    },
-    "photo-27": {
-      "title": "Vines in the sunlight"
-    },
-    "photo-29": {
-      "title": "Beehives in the grass near the estate"
-    },
-    "photo-30": {
-      "title": "Sunlight between the vine rows"
-    },
-    "photo-31": {
-      "title": "Examining earth from the soil pit"
-    },
-    "photo-34": {
-      "title": "A vine row beside trees"
-    },
-    "photo-35": {
-      "title": "The cellar's new timber facade"
-    },
-    "photo-37": {
-      "title": "The estate building during renovation"
-    },
-    "photo-38": {
-      "title": "The different layers of the estate's soil"
-    },
-    "photo-40": {
+    "spring01": {
       "title": "Two nesting boxes installed in a tree"
     },
-    "photo-41": {
+    "spring02": {
+      "title": "Examining the soil in a pit among the vines"
+    },
+    "spring03": {
+      "title": "Examining earth from the soil pit"
+    },
+    "spring04": {
+      "title": "The different layers of the estate's soil"
+    },
+    "spring05": {
+      "title": "Soil layers revealed by the soil pit"
+    },
+    "spring06": {
+      "title": "Beehives in the grass near the estate"
+    },
+    "vineyards01": {
+      "title": "Rows of vines in the sunshine"
+    },
+    "vineyards02": {
+      "title": "The vineyard with the landscape beyond"
+    },
+    "vineyards03": {
+      "title": "A vine row beside trees"
+    },
+    "vineyards04": {
+      "title": "Rows of vines on the estate hillside"
+    },
+    "vineyards05": {
+      "title": "A path between two rows of vines"
+    },
+    "vineyards06": {
       "title": "The estate vines with trees beyond"
+    },
+    "vineyards07": {
+      "title": "Sunlight between the vine rows"
+    },
+    "vineyards08": {
+      "title": "Sunlit leaves on the vines"
+    },
+    "vineyards09": {
+      "title": "Vine leaves in the sunshine"
+    },
+    "vineyards10": {
+      "title": "Vines in the sunlight"
+    },
+    "renovation01": {
+      "title": "The cellar's new timber facade"
+    },
+    "renovation02": {
+      "title": "The estate building before the cladding work"
+    },
+    "renovation03": {
+      "title": "Cladding work at the cellar"
+    },
+    "renovation04": {
+      "title": "The estate building during renovation"
+    },
+    "renovation05": {
+      "title": "The cellar after the timber cladding was fitted"
+    },
+    "chenin01": {
+      "title": "A bunch of Chenin grapes on the vine"
+    },
+    "social": {
+      "title": "Vineyards at Domaine de la Rossignolerie in Anjou"
     }
   }
 }

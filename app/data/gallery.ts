@@ -4,36 +4,42 @@ export const projects = [
   {
     id: 'spring',
     images: [
-      'photo-40',
-      'photo-24',
-      'photo-31',
-      'photo-38',
-      'photo-18',
-      'photo-29',
+      'spring01',
+      'spring02',
+      'spring03',
+      'spring04',
+      'spring05',
+      'spring06',
     ],
   },
   {
     id: 'vineyards',
     location: projectLocation,
     images: [
-      'photo-3',
-      'photo-11',
-      'photo-34',
-      'photo-25',
-      'photo-9',
-      'photo-41',
-      'photo-30',
-      'photo-16',
-      'photo-6',
-      'photo-27',
+      'vineyards01',
+      'vineyards02',
+      'vineyards03',
+      'vineyards04',
+      'vineyards05',
+      'vineyards06',
+      'vineyards07',
+      'vineyards08',
+      'vineyards09',
+      'vineyards10',
     ],
   },
   {
     id: 'renovation',
     location: projectLocation,
-    images: ['photo-35', 'photo-1', 'photo-14', 'photo-37', 'photo-2'],
+    images: [
+      'renovation01',
+      'renovation02',
+      'renovation03',
+      'renovation04',
+      'renovation05',
+    ],
   },
-  { id: 'chenin', location: projectLocation, images: ['photo-26'] },
+  { id: 'chenin', location: projectLocation, images: ['chenin01'] },
 ] as const
 
 export type ProjectId = (typeof projects)[number]['id']
@@ -52,4 +58,4 @@ export const galleryProjects = projects.flatMap(project => {
   return path ? [{ ...project, path }] : []
 })
 
-export const homePhotos = ['cellar', 'photo-10', 'pruned-vines'] as const
+export const homePhotos = ['cellar', 'vineyard-hills', 'pruned-vines'] as const
