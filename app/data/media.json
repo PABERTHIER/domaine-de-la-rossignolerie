@@ -2,20 +2,20 @@
   "photo-1": {
     "width": 1212,
     "height": 742,
-    "src": "/images/photo-1-1212.webp",
+    "src": "/images/gallery/renovation/photo-1-1212.webp",
     "variants": [
       {
-        "src": "/images/photo-1-480.webp",
+        "src": "/images/gallery/renovation/photo-1-480.webp",
         "width": 480,
         "bytes": 14860
       },
       {
-        "src": "/images/photo-1-960.webp",
+        "src": "/images/gallery/renovation/photo-1-960.webp",
         "width": 960,
         "bytes": 53302
       },
       {
-        "src": "/images/photo-1-1212.webp",
+        "src": "/images/gallery/renovation/photo-1-1212.webp",
         "width": 1212,
         "bytes": 88114
       }
@@ -24,20 +24,20 @@
   "photo-2": {
     "width": 1606,
     "height": 1070,
-    "src": "/images/photo-2-1600.webp",
+    "src": "/images/gallery/renovation/photo-2-1600.webp",
     "variants": [
       {
-        "src": "/images/photo-2-480.webp",
+        "src": "/images/gallery/renovation/photo-2-480.webp",
         "width": 480,
         "bytes": 18444
       },
       {
-        "src": "/images/photo-2-960.webp",
+        "src": "/images/gallery/renovation/photo-2-960.webp",
         "width": 960,
         "bytes": 66164
       },
       {
-        "src": "/images/photo-2-1600.webp",
+        "src": "/images/gallery/renovation/photo-2-1600.webp",
         "width": 1600,
         "bytes": 142174
       }
@@ -46,20 +46,20 @@
   "photo-3": {
     "width": 1604,
     "height": 1072,
-    "src": "/images/photo-3-1600.webp",
+    "src": "/images/gallery/vineyards/photo-3-1600.webp",
     "variants": [
       {
-        "src": "/images/photo-3-480.webp",
+        "src": "/images/gallery/vineyards/photo-3-480.webp",
         "width": 480,
         "bytes": 22902
       },
       {
-        "src": "/images/photo-3-960.webp",
+        "src": "/images/gallery/vineyards/photo-3-960.webp",
         "width": 960,
         "bytes": 78020
       },
       {
-        "src": "/images/photo-3-1600.webp",
+        "src": "/images/gallery/vineyards/photo-3-1600.webp",
         "width": 1600,
         "bytes": 158036
       }
@@ -68,15 +68,15 @@
   "rose": {
     "width": 1006,
     "height": 3706,
-    "src": "/images/rose-320.webp",
+    "src": "/images/wines/rose-320.webp",
     "variants": [
       {
-        "src": "/images/rose-160.webp",
+        "src": "/images/wines/rose-160.webp",
         "width": 160,
         "bytes": 19626
       },
       {
-        "src": "/images/rose-320.webp",
+        "src": "/images/wines/rose-320.webp",
         "width": 320,
         "bytes": 49596
       }
@@ -85,20 +85,20 @@
   "home-wine": {
     "width": 1996,
     "height": 2299,
-    "src": "/images/home-wine-1600.webp",
+    "src": "/images/home/home-wine-1600.webp",
     "variants": [
       {
-        "src": "/images/home-wine-480.webp",
+        "src": "/images/home/home-wine-480.webp",
         "width": 480,
         "bytes": 11126
       },
       {
-        "src": "/images/home-wine-960.webp",
+        "src": "/images/home/home-wine-960.webp",
         "width": 960,
         "bytes": 25856
       },
       {
-        "src": "/images/home-wine-1600.webp",
+        "src": "/images/home/home-wine-1600.webp",
         "width": 1600,
         "bytes": 46090
       }
@@ -107,20 +107,20 @@
   "photo-6": {
     "width": 1616,
     "height": 1080,
-    "src": "/images/photo-6-1600.webp",
+    "src": "/images/gallery/vineyards/photo-6-1600.webp",
     "variants": [
       {
-        "src": "/images/photo-6-480.webp",
+        "src": "/images/gallery/vineyards/photo-6-480.webp",
         "width": 480,
         "bytes": 27822
       },
       {
-        "src": "/images/photo-6-960.webp",
+        "src": "/images/gallery/vineyards/photo-6-960.webp",
         "width": 960,
         "bytes": 87074
       },
       {
-        "src": "/images/photo-6-1600.webp",
+        "src": "/images/gallery/vineyards/photo-6-1600.webp",
         "width": 1600,
         "bytes": 175336
       }
@@ -129,20 +129,20 @@
   "cellar": {
     "width": 1567,
     "height": 1047,
-    "src": "/images/cellar-1567.webp",
+    "src": "/images/gallery/highlights/cellar-1567.webp",
     "variants": [
       {
-        "src": "/images/cellar-480.webp",
+        "src": "/images/gallery/highlights/cellar-480.webp",
         "width": 480,
         "bytes": 17580
       },
       {
-        "src": "/images/cellar-960.webp",
+        "src": "/images/gallery/highlights/cellar-960.webp",
         "width": 960,
         "bytes": 55606
       },
       {
-        "src": "/images/cellar-1567.webp",
+        "src": "/images/gallery/highlights/cellar-1567.webp",
         "width": 1567,
         "bytes": 109888
       }
@@ -151,20 +151,20 @@
   "history": {
     "width": 1616,
     "height": 1080,
-    "src": "/images/history-1600.webp",
+    "src": "/images/estate/history-1600.webp",
     "variants": [
       {
-        "src": "/images/history-480.webp",
+        "src": "/images/estate/history-480.webp",
         "width": 480,
         "bytes": 36678
       },
       {
-        "src": "/images/history-960.webp",
+        "src": "/images/estate/history-960.webp",
         "width": 960,
         "bytes": 125486
       },
       {
-        "src": "/images/history-1600.webp",
+        "src": "/images/estate/history-1600.webp",
         "width": 1600,
         "bytes": 278618
       }
@@ -173,20 +173,20 @@
   "photo-9": {
     "width": 1062,
     "height": 1589,
-    "src": "/images/photo-9-1062.webp",
+    "src": "/images/gallery/vineyards/photo-9-1062.webp",
     "variants": [
       {
-        "src": "/images/photo-9-480.webp",
+        "src": "/images/gallery/vineyards/photo-9-480.webp",
         "width": 480,
         "bytes": 77540
       },
       {
-        "src": "/images/photo-9-960.webp",
+        "src": "/images/gallery/vineyards/photo-9-960.webp",
         "width": 960,
         "bytes": 213454
       },
       {
-        "src": "/images/photo-9-1062.webp",
+        "src": "/images/gallery/vineyards/photo-9-1062.webp",
         "width": 1062,
         "bytes": 248346
       }
@@ -195,20 +195,20 @@
   "photo-10": {
     "width": 1616,
     "height": 1080,
-    "src": "/images/photo-10-1600.webp",
+    "src": "/images/gallery/highlights/photo-10-1600.webp",
     "variants": [
       {
-        "src": "/images/photo-10-480.webp",
+        "src": "/images/gallery/highlights/photo-10-480.webp",
         "width": 480,
         "bytes": 27822
       },
       {
-        "src": "/images/photo-10-960.webp",
+        "src": "/images/gallery/highlights/photo-10-960.webp",
         "width": 960,
         "bytes": 87074
       },
       {
-        "src": "/images/photo-10-1600.webp",
+        "src": "/images/gallery/highlights/photo-10-1600.webp",
         "width": 1600,
         "bytes": 175336
       }
@@ -217,20 +217,20 @@
   "photo-11": {
     "width": 1616,
     "height": 1080,
-    "src": "/images/photo-11-1600.webp",
+    "src": "/images/gallery/vineyards/photo-11-1600.webp",
     "variants": [
       {
-        "src": "/images/photo-11-480.webp",
+        "src": "/images/gallery/vineyards/photo-11-480.webp",
         "width": 480,
         "bytes": 18978
       },
       {
-        "src": "/images/photo-11-960.webp",
+        "src": "/images/gallery/vineyards/photo-11-960.webp",
         "width": 960,
         "bytes": 72286
       },
       {
-        "src": "/images/photo-11-1600.webp",
+        "src": "/images/gallery/vineyards/photo-11-1600.webp",
         "width": 1600,
         "bytes": 174566
       }
@@ -239,15 +239,15 @@
   "michel": {
     "width": 944,
     "height": 1318,
-    "src": "/images/michel-944.webp",
+    "src": "/images/estate/team/michel-944.webp",
     "variants": [
       {
-        "src": "/images/michel-480.webp",
+        "src": "/images/estate/team/michel-480.webp",
         "width": 480,
         "bytes": 45026
       },
       {
-        "src": "/images/michel-944.webp",
+        "src": "/images/estate/team/michel-944.webp",
         "width": 944,
         "bytes": 120338
       }
@@ -256,20 +256,20 @@
   "pruned-vines": {
     "width": 5333,
     "height": 4000,
-    "src": "/images/pruned-vines-1600.webp",
+    "src": "/images/gallery/highlights/pruned-vines-1600.webp",
     "variants": [
       {
-        "src": "/images/pruned-vines-480.webp",
+        "src": "/images/gallery/highlights/pruned-vines-480.webp",
         "width": 480,
         "bytes": 25444
       },
       {
-        "src": "/images/pruned-vines-960.webp",
+        "src": "/images/gallery/highlights/pruned-vines-960.webp",
         "width": 960,
         "bytes": 89796
       },
       {
-        "src": "/images/pruned-vines-1600.webp",
+        "src": "/images/gallery/highlights/pruned-vines-1600.webp",
         "width": 1600,
         "bytes": 225908
       }
@@ -278,20 +278,20 @@
   "photo-14": {
     "width": 1600,
     "height": 1200,
-    "src": "/images/photo-14-1600.webp",
+    "src": "/images/gallery/renovation/photo-14-1600.webp",
     "variants": [
       {
-        "src": "/images/photo-14-480.webp",
+        "src": "/images/gallery/renovation/photo-14-480.webp",
         "width": 480,
         "bytes": 32800
       },
       {
-        "src": "/images/photo-14-960.webp",
+        "src": "/images/gallery/renovation/photo-14-960.webp",
         "width": 960,
         "bytes": 131140
       },
       {
-        "src": "/images/photo-14-1600.webp",
+        "src": "/images/gallery/renovation/photo-14-1600.webp",
         "width": 1600,
         "bytes": 337614
       }
@@ -300,20 +300,20 @@
   "home-visit": {
     "width": 1606,
     "height": 1070,
-    "src": "/images/home-visit-1600.webp",
+    "src": "/images/home/home-visit-1600.webp",
     "variants": [
       {
-        "src": "/images/home-visit-480.webp",
+        "src": "/images/home/home-visit-480.webp",
         "width": 480,
         "bytes": 18444
       },
       {
-        "src": "/images/home-visit-960.webp",
+        "src": "/images/home/home-visit-960.webp",
         "width": 960,
         "bytes": 66164
       },
       {
-        "src": "/images/home-visit-1600.webp",
+        "src": "/images/home/home-visit-1600.webp",
         "width": 1600,
         "bytes": 142174
       }
@@ -322,20 +322,20 @@
   "photo-16": {
     "width": 1080,
     "height": 1616,
-    "src": "/images/photo-16-1080.webp",
+    "src": "/images/gallery/vineyards/photo-16-1080.webp",
     "variants": [
       {
-        "src": "/images/photo-16-480.webp",
+        "src": "/images/gallery/vineyards/photo-16-480.webp",
         "width": 480,
         "bytes": 40754
       },
       {
-        "src": "/images/photo-16-960.webp",
+        "src": "/images/gallery/vineyards/photo-16-960.webp",
         "width": 960,
         "bytes": 115074
       },
       {
-        "src": "/images/photo-16-1080.webp",
+        "src": "/images/gallery/vineyards/photo-16-1080.webp",
         "width": 1080,
         "bytes": 140862
       }
@@ -344,20 +344,20 @@
   "tanguy": {
     "width": 1282,
     "height": 1080,
-    "src": "/images/tanguy-1282.webp",
+    "src": "/images/estate/team/tanguy-1282.webp",
     "variants": [
       {
-        "src": "/images/tanguy-480.webp",
+        "src": "/images/estate/team/tanguy-480.webp",
         "width": 480,
         "bytes": 40180
       },
       {
-        "src": "/images/tanguy-960.webp",
+        "src": "/images/estate/team/tanguy-960.webp",
         "width": 960,
         "bytes": 98176
       },
       {
-        "src": "/images/tanguy-1282.webp",
+        "src": "/images/estate/team/tanguy-1282.webp",
         "width": 1282,
         "bytes": 136688
       }
@@ -366,20 +366,20 @@
   "photo-18": {
     "width": 1080,
     "height": 1616,
-    "src": "/images/photo-18-1080.webp",
+    "src": "/images/gallery/spring/photo-18-1080.webp",
     "variants": [
       {
-        "src": "/images/photo-18-480.webp",
+        "src": "/images/gallery/spring/photo-18-480.webp",
         "width": 480,
         "bytes": 129884
       },
       {
-        "src": "/images/photo-18-960.webp",
+        "src": "/images/gallery/spring/photo-18-960.webp",
         "width": 960,
         "bytes": 444472
       },
       {
-        "src": "/images/photo-18-1080.webp",
+        "src": "/images/gallery/spring/photo-18-1080.webp",
         "width": 1080,
         "bytes": 560304
       }
@@ -388,20 +388,20 @@
   "christophe": {
     "width": 980,
     "height": 1386,
-    "src": "/images/christophe-980.webp",
+    "src": "/images/estate/team/christophe-980.webp",
     "variants": [
       {
-        "src": "/images/christophe-480.webp",
+        "src": "/images/estate/team/christophe-480.webp",
         "width": 480,
         "bytes": 20472
       },
       {
-        "src": "/images/christophe-960.webp",
+        "src": "/images/estate/team/christophe-960.webp",
         "width": 960,
         "bytes": 61744
       },
       {
-        "src": "/images/christophe-980.webp",
+        "src": "/images/estate/team/christophe-980.webp",
         "width": 980,
         "bytes": 67050
       }
@@ -410,15 +410,15 @@
   "epure": {
     "width": 1063,
     "height": 3807,
-    "src": "/images/epure-320.webp",
+    "src": "/images/wines/epure-320.webp",
     "variants": [
       {
-        "src": "/images/epure-160.webp",
+        "src": "/images/wines/epure-160.webp",
         "width": 160,
         "bytes": 18900
       },
       {
-        "src": "/images/epure-320.webp",
+        "src": "/images/wines/epure-320.webp",
         "width": 320,
         "bytes": 46126
       }
@@ -427,20 +427,20 @@
   "contact": {
     "width": 1080,
     "height": 1616,
-    "src": "/images/contact-1080.webp",
+    "src": "/images/contact/contact-1080.webp",
     "variants": [
       {
-        "src": "/images/contact-480.webp",
+        "src": "/images/contact/contact-480.webp",
         "width": 480,
         "bytes": 32712
       },
       {
-        "src": "/images/contact-960.webp",
+        "src": "/images/contact/contact-960.webp",
         "width": 960,
         "bytes": 106456
       },
       {
-        "src": "/images/contact-1080.webp",
+        "src": "/images/contact/contact-1080.webp",
         "width": 1080,
         "bytes": 134870
       }
@@ -449,15 +449,15 @@
   "layon": {
     "width": 1020,
     "height": 3678,
-    "src": "/images/layon-320.webp",
+    "src": "/images/wines/layon-320.webp",
     "variants": [
       {
-        "src": "/images/layon-160.webp",
+        "src": "/images/wines/layon-160.webp",
         "width": 160,
         "bytes": 16994
       },
       {
-        "src": "/images/layon-320.webp",
+        "src": "/images/wines/layon-320.webp",
         "width": 320,
         "bytes": 38668
       }
@@ -466,20 +466,20 @@
   "photo-24": {
     "width": 1080,
     "height": 1616,
-    "src": "/images/photo-24-1080.webp",
+    "src": "/images/gallery/spring/photo-24-1080.webp",
     "variants": [
       {
-        "src": "/images/photo-24-480.webp",
+        "src": "/images/gallery/spring/photo-24-480.webp",
         "width": 480,
         "bytes": 97968
       },
       {
-        "src": "/images/photo-24-960.webp",
+        "src": "/images/gallery/spring/photo-24-960.webp",
         "width": 960,
         "bytes": 327480
       },
       {
-        "src": "/images/photo-24-1080.webp",
+        "src": "/images/gallery/spring/photo-24-1080.webp",
         "width": 1080,
         "bytes": 415974
       }
@@ -488,20 +488,20 @@
   "photo-25": {
     "width": 1616,
     "height": 1080,
-    "src": "/images/photo-25-1600.webp",
+    "src": "/images/gallery/vineyards/photo-25-1600.webp",
     "variants": [
       {
-        "src": "/images/photo-25-480.webp",
+        "src": "/images/gallery/vineyards/photo-25-480.webp",
         "width": 480,
         "bytes": 36678
       },
       {
-        "src": "/images/photo-25-960.webp",
+        "src": "/images/gallery/vineyards/photo-25-960.webp",
         "width": 960,
         "bytes": 125486
       },
       {
-        "src": "/images/photo-25-1600.webp",
+        "src": "/images/gallery/vineyards/photo-25-1600.webp",
         "width": 1600,
         "bytes": 278618
       }
@@ -510,20 +510,20 @@
   "photo-26": {
     "width": 1080,
     "height": 1616,
-    "src": "/images/photo-26-1080.webp",
+    "src": "/images/gallery/chenin/photo-26-1080.webp",
     "variants": [
       {
-        "src": "/images/photo-26-480.webp",
+        "src": "/images/gallery/chenin/photo-26-480.webp",
         "width": 480,
         "bytes": 15586
       },
       {
-        "src": "/images/photo-26-960.webp",
+        "src": "/images/gallery/chenin/photo-26-960.webp",
         "width": 960,
         "bytes": 36164
       },
       {
-        "src": "/images/photo-26-1080.webp",
+        "src": "/images/gallery/chenin/photo-26-1080.webp",
         "width": 1080,
         "bytes": 41512
       }
@@ -532,20 +532,20 @@
   "photo-27": {
     "width": 1616,
     "height": 1080,
-    "src": "/images/photo-27-1600.webp",
+    "src": "/images/gallery/vineyards/photo-27-1600.webp",
     "variants": [
       {
-        "src": "/images/photo-27-480.webp",
+        "src": "/images/gallery/vineyards/photo-27-480.webp",
         "width": 480,
         "bytes": 26944
       },
       {
-        "src": "/images/photo-27-960.webp",
+        "src": "/images/gallery/vineyards/photo-27-960.webp",
         "width": 960,
         "bytes": 82344
       },
       {
-        "src": "/images/photo-27-1600.webp",
+        "src": "/images/gallery/vineyards/photo-27-1600.webp",
         "width": 1600,
         "bytes": 162964
       }
@@ -554,20 +554,20 @@
   "home-estate": {
     "width": 1474,
     "height": 1042,
-    "src": "/images/home-estate-1474.webp",
+    "src": "/images/home/home-estate-1474.webp",
     "variants": [
       {
-        "src": "/images/home-estate-480.webp",
+        "src": "/images/home/home-estate-480.webp",
         "width": 480,
         "bytes": 30230
       },
       {
-        "src": "/images/home-estate-960.webp",
+        "src": "/images/home/home-estate-960.webp",
         "width": 960,
         "bytes": 112046
       },
       {
-        "src": "/images/home-estate-1474.webp",
+        "src": "/images/home/home-estate-1474.webp",
         "width": 1474,
         "bytes": 243020
       }
@@ -576,20 +576,20 @@
   "photo-29": {
     "width": 1027,
     "height": 1541,
-    "src": "/images/photo-29-1027.webp",
+    "src": "/images/gallery/spring/photo-29-1027.webp",
     "variants": [
       {
-        "src": "/images/photo-29-480.webp",
+        "src": "/images/gallery/spring/photo-29-480.webp",
         "width": 480,
         "bytes": 71874
       },
       {
-        "src": "/images/photo-29-960.webp",
+        "src": "/images/gallery/spring/photo-29-960.webp",
         "width": 960,
         "bytes": 181324
       },
       {
-        "src": "/images/photo-29-1027.webp",
+        "src": "/images/gallery/spring/photo-29-1027.webp",
         "width": 1027,
         "bytes": 203300
       }
@@ -598,20 +598,20 @@
   "photo-30": {
     "width": 1080,
     "height": 1616,
-    "src": "/images/photo-30-1080.webp",
+    "src": "/images/gallery/vineyards/photo-30-1080.webp",
     "variants": [
       {
-        "src": "/images/photo-30-480.webp",
+        "src": "/images/gallery/vineyards/photo-30-480.webp",
         "width": 480,
         "bytes": 47230
       },
       {
-        "src": "/images/photo-30-960.webp",
+        "src": "/images/gallery/vineyards/photo-30-960.webp",
         "width": 960,
         "bytes": 151284
       },
       {
-        "src": "/images/photo-30-1080.webp",
+        "src": "/images/gallery/vineyards/photo-30-1080.webp",
         "width": 1080,
         "bytes": 186154
       }
@@ -620,20 +620,20 @@
   "photo-31": {
     "width": 1080,
     "height": 1616,
-    "src": "/images/photo-31-1080.webp",
+    "src": "/images/gallery/spring/photo-31-1080.webp",
     "variants": [
       {
-        "src": "/images/photo-31-480.webp",
+        "src": "/images/gallery/spring/photo-31-480.webp",
         "width": 480,
         "bytes": 88422
       },
       {
-        "src": "/images/photo-31-960.webp",
+        "src": "/images/gallery/spring/photo-31-960.webp",
         "width": 960,
         "bytes": 229086
       },
       {
-        "src": "/images/photo-31-1080.webp",
+        "src": "/images/gallery/spring/photo-31-1080.webp",
         "width": 1080,
         "bytes": 272754
       }
@@ -642,15 +642,15 @@
   "anjou": {
     "width": 1006,
     "height": 3706,
-    "src": "/images/anjou-320.webp",
+    "src": "/images/wines/anjou-320.webp",
     "variants": [
       {
-        "src": "/images/anjou-160.webp",
+        "src": "/images/wines/anjou-160.webp",
         "width": 160,
         "bytes": 19026
       },
       {
-        "src": "/images/anjou-320.webp",
+        "src": "/images/wines/anjou-320.webp",
         "width": 320,
         "bytes": 43722
       }
@@ -659,15 +659,15 @@
   "eclat": {
     "width": 1040,
     "height": 3794,
-    "src": "/images/eclat-320.webp",
+    "src": "/images/wines/eclat-320.webp",
     "variants": [
       {
-        "src": "/images/eclat-160.webp",
+        "src": "/images/wines/eclat-160.webp",
         "width": 160,
         "bytes": 18528
       },
       {
-        "src": "/images/eclat-320.webp",
+        "src": "/images/wines/eclat-320.webp",
         "width": 320,
         "bytes": 45002
       }
@@ -676,15 +676,15 @@
   "photo-34": {
     "width": 926,
     "height": 1311,
-    "src": "/images/photo-34-926.webp",
+    "src": "/images/gallery/vineyards/photo-34-926.webp",
     "variants": [
       {
-        "src": "/images/photo-34-480.webp",
+        "src": "/images/gallery/vineyards/photo-34-480.webp",
         "width": 480,
         "bytes": 71308
       },
       {
-        "src": "/images/photo-34-926.webp",
+        "src": "/images/gallery/vineyards/photo-34-926.webp",
         "width": 926,
         "bytes": 236650
       }
@@ -693,20 +693,20 @@
   "photo-35": {
     "width": 1606,
     "height": 1070,
-    "src": "/images/photo-35-1600.webp",
+    "src": "/images/gallery/renovation/photo-35-1600.webp",
     "variants": [
       {
-        "src": "/images/photo-35-480.webp",
+        "src": "/images/gallery/renovation/photo-35-480.webp",
         "width": 480,
         "bytes": 18444
       },
       {
-        "src": "/images/photo-35-960.webp",
+        "src": "/images/gallery/renovation/photo-35-960.webp",
         "width": 960,
         "bytes": 66164
       },
       {
-        "src": "/images/photo-35-1600.webp",
+        "src": "/images/gallery/renovation/photo-35-1600.webp",
         "width": 1600,
         "bytes": 142174
       }
@@ -715,20 +715,20 @@
   "hero": {
     "width": 1616,
     "height": 943,
-    "src": "/images/hero-1600.webp",
+    "src": "/images/home/hero-1600.webp",
     "variants": [
       {
-        "src": "/images/hero-480.webp",
+        "src": "/images/home/hero-480.webp",
         "width": 480,
         "bytes": 18960
       },
       {
-        "src": "/images/hero-960.webp",
+        "src": "/images/home/hero-960.webp",
         "width": 960,
         "bytes": 61268
       },
       {
-        "src": "/images/hero-1600.webp",
+        "src": "/images/home/hero-1600.webp",
         "width": 1600,
         "bytes": 140670
       }
@@ -737,20 +737,20 @@
   "photo-37": {
     "width": 1557,
     "height": 1041,
-    "src": "/images/photo-37-1557.webp",
+    "src": "/images/gallery/renovation/photo-37-1557.webp",
     "variants": [
       {
-        "src": "/images/photo-37-480.webp",
+        "src": "/images/gallery/renovation/photo-37-480.webp",
         "width": 480,
         "bytes": 11160
       },
       {
-        "src": "/images/photo-37-960.webp",
+        "src": "/images/gallery/renovation/photo-37-960.webp",
         "width": 960,
         "bytes": 36714
       },
       {
-        "src": "/images/photo-37-1557.webp",
+        "src": "/images/gallery/renovation/photo-37-1557.webp",
         "width": 1557,
         "bytes": 75534
       }
@@ -759,20 +759,20 @@
   "photo-38": {
     "width": 1080,
     "height": 1616,
-    "src": "/images/photo-38-1080.webp",
+    "src": "/images/gallery/spring/photo-38-1080.webp",
     "variants": [
       {
-        "src": "/images/photo-38-480.webp",
+        "src": "/images/gallery/spring/photo-38-480.webp",
         "width": 480,
         "bytes": 98764
       },
       {
-        "src": "/images/photo-38-960.webp",
+        "src": "/images/gallery/spring/photo-38-960.webp",
         "width": 960,
         "bytes": 311644
       },
       {
-        "src": "/images/photo-38-1080.webp",
+        "src": "/images/gallery/spring/photo-38-1080.webp",
         "width": 1080,
         "bytes": 380230
       }
@@ -781,20 +781,20 @@
   "bird": {
     "width": 1009,
     "height": 1064,
-    "src": "/images/bird-320.webp",
+    "src": "/images/brand/bird-320.webp",
     "variants": [
       {
-        "src": "/images/bird-96.webp",
+        "src": "/images/brand/bird-96.webp",
         "width": 96,
         "bytes": 3482
       },
       {
-        "src": "/images/bird-192.webp",
+        "src": "/images/brand/bird-192.webp",
         "width": 192,
         "bytes": 8454
       },
       {
-        "src": "/images/bird-320.webp",
+        "src": "/images/brand/bird-320.webp",
         "width": 320,
         "bytes": 15480
       }
@@ -803,20 +803,20 @@
   "photo-40": {
     "width": 1468,
     "height": 1039,
-    "src": "/images/photo-40-1468.webp",
+    "src": "/images/gallery/spring/photo-40-1468.webp",
     "variants": [
       {
-        "src": "/images/photo-40-480.webp",
+        "src": "/images/gallery/spring/photo-40-480.webp",
         "width": 480,
         "bytes": 41064
       },
       {
-        "src": "/images/photo-40-960.webp",
+        "src": "/images/gallery/spring/photo-40-960.webp",
         "width": 960,
         "bytes": 103414
       },
       {
-        "src": "/images/photo-40-1468.webp",
+        "src": "/images/gallery/spring/photo-40-1468.webp",
         "width": 1468,
         "bytes": 176470
       }
@@ -825,15 +825,15 @@
   "photo-41": {
     "width": 935,
     "height": 1322,
-    "src": "/images/photo-41-935.webp",
+    "src": "/images/gallery/vineyards/photo-41-935.webp",
     "variants": [
       {
-        "src": "/images/photo-41-480.webp",
+        "src": "/images/gallery/vineyards/photo-41-480.webp",
         "width": 480,
         "bytes": 64208
       },
       {
-        "src": "/images/photo-41-935.webp",
+        "src": "/images/gallery/vineyards/photo-41-935.webp",
         "width": 935,
         "bytes": 191538
       }

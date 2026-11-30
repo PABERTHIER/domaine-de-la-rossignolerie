@@ -214,8 +214,8 @@ export default defineNuxtConfig({
       type: 'Organization',
       name: siteName,
       url: siteUrl,
-      logo: `${siteUrl}/images/bird-320.webp`, // TODO: Need a svg logo
-      image: `${siteUrl}/images/bird-320.webp`,
+      logo: `${siteUrl}/images/brand/bird-320.webp`, // TODO: Need a svg logo
+      image: `${siteUrl}/images/brand/bird-320.webp`,
       sameAs: [externalLinks.instagram],
     },
   },

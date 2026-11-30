@@ -135,9 +135,25 @@ Rendered heading/body rules select the families; inspect computed styles and act
 
 ## Public Assets And Fonts
 
-The public collection includes 112 WebP variants, the JPEG sharing image, PNG favicon and two font-license notices.
+The active public collection includes 112 responsive WebP variants, a WebP sharing image, PNG favicon and two font-license notices.
 The [media manifest](app/data/media.json) records 40 stable image identities and their supplied variants, including actual widths and byte counts.
-The [dimension catalog](app/data/imageDimensions.ts) contains the measured dimensions of all 114 public images.
+The [dimension catalog](app/data/imageDimensions.ts) contains the measured dimensions of all 114 active public images.
+
+Images are grouped by their role, with each image's responsive sizes kept together.
+
+| Folder                                                  | Contents                                                      |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| [Brand](public/images/brand/)                           | Bird mark variants                                            |
+| [Home](public/images/home/)                             | Homepage hero and estate, wine and visit panels               |
+| [Estate](public/images/estate/)                         | Estate history photograph and `team/` portraits               |
+| [Contact](public/images/contact/)                       | Contact-page photograph                                       |
+| [Wines](public/images/wines/)                           | Bottle variants                                               |
+| [Gallery](public/images/gallery/)                       | `spring/`, `vineyards/`, `renovation/` and `chenin/` projects |
+| [Gallery highlights](public/images/gallery/highlights/) | Homepage photo sequence outside the named projects            |
+| [Sharing](public/images/sharing/)                       | Social sharing artwork                                        |
+
+Shared photos use the same file across pages, project covers, viewers and metadata.
+Folder names follow stable content roles and project IDs rather than translated display titles.
 
 Keep original filenames, casing, aspect ratios and project ordering.
 Use public assets through `/images/...` or `/favicon.png`, without a `/public` or locale prefix.

@@ -43,7 +43,7 @@ Choose an explicit equivalent-page mapping when changing localized project paths
 
 ## Picture And Control Keys
 
-Image alternatives use `pictures.<media-id>.title`; the sharing JPEG uses `pictures.social.title`.
+Image alternatives use `pictures.<media-id>.title`.
 
 `pictures` retains stable media IDs such as `home-estate`, `pruned-vines` and `photo-40`.
 The hyphens are part of those existing identities and do not justify renaming the assets or deriving a numbered range.
