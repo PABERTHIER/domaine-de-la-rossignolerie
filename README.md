@@ -165,6 +165,7 @@ For the already connected Workers Builds project, configure:
 | Automatic dependency installation | Enabled (Yarn is detected from the project)          |
 | Build command                     | `corepack yarn build`                                |
 | Production deploy command         | `corepack yarn wrangler deploy`                      |
+| Preview deploy command            | `corepack yarn wrangler preview`                     |
 | Optional origin override          | `NUXT_SITE_URL`; defaults to the current Workers URL |
 
 Cloudflare's [build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) distinguish build variables from Worker runtime variables.

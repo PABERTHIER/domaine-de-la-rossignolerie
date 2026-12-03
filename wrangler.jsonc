@@ -9,4 +9,9 @@
   "vars": {
     "NUXT_CONTACT_ENABLED": "false",
   },
+  "previews": {
+    "vars": {
+      "NUXT_CONTACT_ENABLED": "false",
+    },
+  },
 }

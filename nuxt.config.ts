@@ -78,18 +78,18 @@ export default defineNuxtConfig({
         await appendFile(
           join(nitro.options.output.publicDir, '_headers'),
           `
-            /_nuxt/builds/latest.json
-              ! Cache-Control
-              Cache-Control: public, max-age=1, immutable
+/_nuxt/builds/latest.json
+  ! Cache-Control
+  Cache-Control: public, max-age=1, immutable
 
-            /_nuxt/builds/meta/:filename
-              ! Cache-Control
-              Cache-Control: public, max-age=31536000, immutable
+/_nuxt/builds/meta/:filename
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
-            /_nuxt/fonts/:filename
-              ! Cache-Control
-              Cache-Control: public, max-age=31536000, immutable
-           `
+/_nuxt/fonts/:filename
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+`
         )
       })
     },
