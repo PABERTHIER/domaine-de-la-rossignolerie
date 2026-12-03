@@ -1,25 +1,21 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { appendFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
 import { pageSeo, robotsContent } from './app/data/seo'
 import type { PageSeoDefinition } from './app/types/seo'
 import { externalLinks, siteName, socialLinks } from './app/data/site'
 
-// Production can override the canonical origin with NUXT_SITE_URL at build time
-const prodUrl = (
-  process.env.NUXT_SITE_URL || 'https://domainedelarossignolerie.vercel.app'
-).replace(/\/$/, '')
+const development = process.env.NODE_ENV === 'development'
 
-const siteUrl =
-  process.env.NODE_ENV === 'development'
-    ? 'http://localhost:3000'
-    : process.env.VERCEL_ENV === 'production'
-      ? prodUrl
-      : process.env.VERCEL_URL
-        ? `https://${process.env.VERCEL_URL}`
-        : prodUrl
+const siteUrl = development
+  ? 'http://localhost:3000'
+  : (
+      process.env.NUXT_SITE_URL ||
+      'https://domaine-de-la-rossignolerie.pierreantoinebrt.workers.dev'
+    ).replace(/\/$/, '')
 
-const indexable =
-  process.env.NODE_ENV !== 'development' &&
-  (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production')
+const indexable = !development && process.env.NUXT_SITE_ENV !== 'preview'
 
 export default defineNuxtConfig({
   app: {
@@ -64,11 +60,38 @@ export default defineNuxtConfig({
     transpile: [],
   },
   nitro: {
-    vercel: {
-      functions: {
-        // Allow the bounded Redis, body-reading and mail deadlines to finish
-        maxDuration: 30,
-      },
+    preset: 'cloudflare_module',
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
+    },
+  },
+  hooks: {
+    'nitro:init'(nitro) {
+      if (nitro.options.preset !== 'cloudflare-module') {
+        return
+      }
+
+      nitro.hooks.hook('compiled', async () => {
+        // Nitro 2 emits overlapping cache rules; Cloudflare combines them
+        // Keep latest.json fresh and hashed metadata/fonts immutable
+        await appendFile(
+          join(nitro.options.output.publicDir, '_headers'),
+          `
+            /_nuxt/builds/latest.json
+              ! Cache-Control
+              Cache-Control: public, max-age=1, immutable
+
+            /_nuxt/builds/meta/:filename
+              ! Cache-Control
+              Cache-Control: public, max-age=31536000, immutable
+
+            /_nuxt/fonts/:filename
+              ! Cache-Control
+              Cache-Control: public, max-age=31536000, immutable
+           `
+        )
+      })
     },
   },
   typescript: {
@@ -194,7 +217,7 @@ export default defineNuxtConfig({
     robotsDisabledValue: robotsContent.blocked,
   },
   aiReady: false, // SEO v6 bundles AI Ready; this SSR site does not publish AI content endpoints
-  skewProtection: false, // Vercel builds do not share the local asset cache required by this module
+  skewProtection: false, // No persistent local asset cache is configured for Workers
   sitemap: {
     // The registry covers every public page; avoid duplicate auto-discovered routes overriding their images
     excludeAppSources: ['nuxt:pages'],

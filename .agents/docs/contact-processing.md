@@ -1,19 +1,29 @@
 # Contact Processing And Setup
 
+## Cloudflare Migration Status
+
+The website targets Cloudflare Workers, with `NUXT_CONTACT_ENABLED=false` in [wrangler.jsonc](../../wrangler.jsonc).
+Contact delivery migration is deferred; the implementation and service setup below document the previous delivery architecture.
+Its trusted client-IP mode currently supports the previous host or a directly exposed Node server, not Cloudflare Workers.
+Do not enable it on Workers until the contact migration is completed and verified.
+No Resend or Upstash credentials are needed for the current disabled contact feature.
+
+## Existing Delivery Architecture
+
 The contact API sends an enquiry to one configured recipient through Resend.
 Shared Upstash Redis counters limit requests across server instances.
 Both services use Node's native `fetch`; no mail or Redis SDK is required.
 Delivery is disabled by default and needs all the private configuration below.
 This API requires an SSR server; static hosting alone cannot process enquiries.
-The Nitro Vercel configuration sets a 30-second function duration so the three-second Redis, five-second body-reading and eight-second mail deadlines can complete.
-See [Vercel function duration](https://vercel.com/docs/functions/configuring-functions/duration) for platform limits.
+The previous host used a 30-second function duration for the bounded Redis, body-reading and mail deadlines.
+That hosting configuration has been removed; the following setup does not establish Workers compatibility.
 
 ## Configure The Services
 
 1. Create a Resend account and add a sending domain or subdomain whose DNS you control.
    Follow [Resend's domain verification instructions](https://resend.com/docs/dashboard/domains/introduction).
    A Gmail address can be the recipient, but cannot be your verified sending domain.
-   The site's `vercel.app` hostname does not supply a sending domain you control.
+   A provider-assigned hosting hostname does not supply a sending domain you control.
    Choose a sender mailbox on the verified domain and create a sending-only API key restricted to that domain.
 2. Create an Upstash Redis database, preferably near the deployment region.
    Copy its HTTPS REST URL and writable REST token from the connection details, as described in the [REST API documentation](https://upstash.com/docs/redis/features/restapi).

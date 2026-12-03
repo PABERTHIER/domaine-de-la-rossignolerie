@@ -183,7 +183,7 @@
         },
         "hosting": {
           "title": "Hébergement",
-          "body": "Le projet est prévu pour un hébergement sur Vercel. Le prestataire effectivement retenu, ses coordonnées et les informations d'hébergement doivent être confirmés avant publication des mentions définitives."
+          "body": "Le site est hébergé sur Cloudflare Workers. Les coordonnées du prestataire et les informations légales d'hébergement doivent être confirmées avant publication des mentions définitives."
         }
       },
       "cookies": {

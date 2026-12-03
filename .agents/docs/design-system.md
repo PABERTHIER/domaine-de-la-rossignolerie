@@ -62,7 +62,7 @@ Font family definitions do not prove which face or weight actually renders.
 The [Nuxt configuration](../../nuxt.config.ts) uses `@nuxt/fonts` for Oswald 400 and Roboto 400/700, normal style, with Latin and Latin Extended subsets.
 The Google provider resolves the configured families and the production build emits locally served font files.
 Global family definitions are enabled; actual heading/body application belongs to rendered styles.
-The global defaults now apply Roboto to body content and Oswald to headings without adding another font loader.
+The global defaults apply Roboto to body content and Oswald to headings without adding another font loader.
 Check the resolved face, loading, line breaks and accented glyphs in both languages.
 Use licensed font distributions and preserve their notices; downloaded source font files alone do not establish redistribution rights.
 
