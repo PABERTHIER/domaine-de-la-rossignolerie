@@ -183,7 +183,7 @@
         },
         "hosting": {
           "title": "Hosting",
-          "body": "The project is intended to be hosted on Vercel. The provider ultimately selected, its contact details and the hosting information must be confirmed before the final legal notice is published."
+          "body": "The site is hosted on Cloudflare Workers. The provider's contact details and legal hosting information must be confirmed before the final legal notice is published."
         }
       },
       "cookies": {

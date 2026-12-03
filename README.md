@@ -5,9 +5,9 @@
 
 A French-first website project for Domaine de la Rossignolerie, a wine estate in Chalonnes-sur-Loire, Anjou.
 
-The public estate address is [domainedelarossignolerie][release-link].
+The current deployment is [domainedelarossignolerie][release-link].
 
-The source uses Nuxt 4, Vue 3, TypeScript, SCSS, French/US English locales and Vercel-compatible SSR output.
+The source uses Nuxt 4, Vue 3, TypeScript, SCSS, French/US English locales and Cloudflare Workers SSR output.
 
 ## Routes And Shared Shell
 
@@ -79,7 +79,8 @@ yarn preview
 | `yarn lint:fix`     | Apply lint fixes and review the result                                     |
 | `yarn build`        | Build production Nuxt SSR output                                           |
 | `yarn generate`     | Generate static output for a deliberate route/asset-delivery check         |
-| `yarn preview`      | Preview the corresponding build output                                     |
+| `yarn preview`      | Run Nuxt preview for the built target; Workers output uses Wrangler        |
+| `yarn deploy`       | Build and deploy to Cloudflare Workers                                     |
 | `yarn postinstall`  | Prepare generated Nuxt types; also runs after installation                 |
 | `yarn profile`      | Profile a production build                                                 |
 
@@ -105,6 +106,7 @@ Consult [package.json](package.json) for declared versions and [yarn.lock](yarn.
 | `@nuxt/eslint`, `eslint`, `eslint-config-prettier`, `eslint-plugin-prettier`, `prettier` | Linting and formatting configuration/tooling                              |
 | `typescript`, `vue-tsc`, `@types/node`                                                   | Nuxt, Vue and Node API declarations and type checking                     |
 | `sass`                                                                                   | Global and scoped SCSS compilation                                        |
+| `wrangler`                                                                               | Cloudflare Workers local preview and deployment                           |
 
 Verify runtime API availability against Node 24 independently of the declaration package version.
 Nuxt Fonts resolves Oswald 400 and Roboto 400/700, normal style, with Latin/Latin Extended subsets.
@@ -141,18 +143,63 @@ Image organization, naming and preservation rules live in [AGENTS.md](AGENTS.md#
 Nuxt Fonts resolves Oswald and Roboto at build time and emits locally served font files.
 The [Oswald](public/licenses/oswald.txt) and [Roboto](public/licenses/roboto.txt) license notices are included in `public/licenses/`.
 
-## Deploy On Vercel
+## Deploy On Cloudflare Workers
 
-Use Node.js 24, the Nuxt preset, `yarn install --immutable` and `yarn build`.
-Leave the Output Directory override disabled so Nuxt/Nitro controls SSR output.
-Use `yarn generate` for an explicit static-delivery check rather than the Vercel SSR build target.
+The existing Worker is `domaine-de-la-rossignolerie`, served at `https://domaine-de-la-rossignolerie.pierreantoinebrt.workers.dev`.
+Use the connected Cloudflare Workers project rather than creating a Cloudflare Pages project.
+The [Wrangler configuration](wrangler.jsonc) owns the Worker name, compatibility date, observability and runtime variables.
+Keep non-secret runtime variables in this file; Wrangler deployment uses repository configuration instead of dashboard-only variable edits.
+Nuxt uses Nitro's `cloudflare_module` preset with Node compatibility and generates `.output/server/wrangler.json` plus the `.wrangler/deploy/config.json` pointer.
+The build appends three cache overrides: `latest.json` stays fresh, while metadata named by build ID and fonts remain immutable.
+Nitro 2 otherwise generates overlapping rules that Cloudflare combines into conflicting `Cache-Control` directives.
+See Cloudflare's [header override rules](https://developers.cloudflare.com/workers/static-assets/headers/#detach-a-header).
+Nitro owns the generated entry point and static asset binding; do not edit those generated files or set an Output Directory override.
+`yarn generate` is an optional static-delivery check; Workers deployment uses the SSR build.
 
-The canonical origin defaults to `https://domainedelarossignolerie.vercel.app`.
-Override it with build-time `NUXT_SITE_URL` in the Production environment only.
-Development uses localhost; Vercel previews use their own `VERCEL_URL`.
-Production and local production builds are indexable; development and non-production Vercel environments are not.
+For the already connected Workers Builds project, configure:
+
+| Setting                           | Value                                                |
+| --------------------------------- | ---------------------------------------------------- |
+| Root directory                    | Repository root                                      |
+| Node.js version                   | `24` (build variable `NODE_VERSION`)                 |
+| Automatic dependency installation | Enabled (Yarn is detected from the project)          |
+| Build command                     | `corepack yarn build`                                |
+| Production deploy command         | `corepack yarn wrangler deploy`                      |
+| Preview deploy command            | `corepack yarn wrangler preview`                     |
+| Optional origin override          | `NUXT_SITE_URL`; defaults to the current Workers URL |
+
+Cloudflare's [build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) distinguish build variables from Worker runtime variables.
+The [build image](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/) reads the Yarn version from `packageManager`; leave automatic dependency installation enabled.
+Production needs no site-environment variable.
+For preview deployments, set build variable `NUXT_SITE_ENV=preview` to disable indexing; branch names are not used to infer the environment.
+`NUXT_SITE_URL` is optional in every environment: when omitted, preview metadata also uses the current Workers URL.
+Set it to the preview's exact origin if you want preview-specific canonical, sharing and sitemap URLs.
+Uploading a production artifact to a version URL retains that artifact's production metadata; build separately for a non-indexable preview.
+
+For local verification and manual deployment:
+
+```sh
+yarn build
+yarn preview
+# Validate the generated deployment without uploading it:
+yarn wrangler deploy --dry-run
+# Authenticate once when you want to deploy from your machine:
+yarn wrangler login
+yarn deploy
+```
+
+`yarn preview` retains Nuxt's preview command and selects the runtime for the built target.
+For Workers output it delegates to Wrangler; it cannot run a Workers bundle as a plain Node server.
+Wrangler is a development dependency for consistent local emulation and deployment tooling; it is not included in the browser or production Worker bundle.
+It adds dependency-install time and disk usage, not visitor download weight.
+Cloudflare deployments use Wrangler too; declaring it locally pins the CLI through `yarn.lock` rather than relying on whichever version an on-demand CLI invocation resolves.
+
+The canonical origin defaults to the current Workers URL and can be overridden with build-time `NUXT_SITE_URL` when changing the public domain.
+Development uses localhost and is non-indexable; builds marked with `NUXT_SITE_ENV=preview` are also non-indexable.
+Production and local production builds are indexable.
 This build-time selection takes priority over the SEO module's environment defaults so locale links, social metadata, schema and sitemaps use the same origin.
-Check the actual resolved URLs and response directives for each environment.
+Rebuild after changing origin or environment settings and check the actual URLs and response directives.
+Store local Worker secrets only in ignored `.dev.vars` files, and production secrets through Cloudflare; never commit them.
 
 French/English routes use `/fr` and `/en`.
 The root is a language-detection entry point, with French default and the `i18n_redirected` preference cookie.
@@ -211,4 +258,4 @@ All Git commands remain prohibited unless the user explicitly lifts the restrict
 [build-link]: https://github.com/PABERTHIER/domaine-de-la-rossignolerie/actions/workflows/ci.yml
 
 [release-badge]: https://img.shields.io/badge/website-Domaine%20de%20la%20Rossignolerie-285a5b
-[release-link]: https://domainedelarossignolerie.vercel.app
+[release-link]: https://domaine-de-la-rossignolerie.pierreantoinebrt.workers.dev

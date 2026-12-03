@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "domaine-de-la-rossignolerie",
+  "compatibility_date": "2026-11-21",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+  },
+  "vars": {
+    "NUXT_CONTACT_ENABLED": "false",
+  },
+  "previews": {
+    "vars": {
+      "NUXT_CONTACT_ENABLED": "false",
+    },
+  },
+}

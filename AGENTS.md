@@ -36,20 +36,21 @@ CI uses the same Node major and Yarn release.
 Enable Corepack when setting up the launcher; use `corepack yarn` if needed or `yarn.cmd` when PowerShell blocks `yarn.ps1`.
 Keep dependency changes within scope and let Yarn maintain [yarn.lock](yarn.lock).
 
-| Task                        | Command                    | Notes                                             |
-| --------------------------- | -------------------------- | ------------------------------------------------- |
-| Install locked dependencies | `yarn install --immutable` | Reproduce the resolved dependency graph           |
-| Start development           | `yarn dev`                 | Normally `http://localhost:3000`                  |
-| Check formatting            | `yarn format:check`        | Application Vue, TypeScript, SCSS and locale JSON |
-| Format application files    | `yarn format`              | Prefer changed-file scope for small edits         |
-| Check types                 | `yarn typecheck`           | Nuxt and Vue TypeScript checks                    |
-| Lint                        | `yarn lint`                | ESLint with its Prettier integration              |
-| Fix lint findings           | `yarn lint:fix`            | Review fixes and keep them within scope           |
-| Build production output     | `yarn build`               | Check SSR and runtime configuration               |
-| Generate static output      | `yarn generate`            | Use for a deliberate static-delivery check        |
-| Preview built output        | `yarn preview`             | Run after the corresponding build or generation   |
-| Prepare Nuxt types          | `yarn postinstall`         | Also runs automatically after installation        |
-| Profile a build             | `yarn profile`             | Use when profiling is part of the task            |
+| Task                         | Command                    | Notes                                              |
+| ---------------------------- | -------------------------- | -------------------------------------------------- |
+| Install locked dependencies  | `yarn install --immutable` | Reproduce the resolved dependency graph            |
+| Start development            | `yarn dev`                 | Normally `http://localhost:3000`                   |
+| Check formatting             | `yarn format:check`        | Application Vue, TypeScript, SCSS and locale JSON  |
+| Format application files     | `yarn format`              | Prefer changed-file scope for small edits          |
+| Check types                  | `yarn typecheck`           | Nuxt and Vue TypeScript checks                     |
+| Lint                         | `yarn lint`                | ESLint with its Prettier integration               |
+| Fix lint findings            | `yarn lint:fix`            | Review fixes and keep them within scope            |
+| Build production output      | `yarn build`               | Check SSR and runtime configuration                |
+| Generate static output       | `yarn generate`            | Use for a deliberate static-delivery check         |
+| Preview built output         | `yarn preview`             | Nuxt preview; Workers output delegates to Wrangler |
+| Deploy to Cloudflare Workers | `yarn deploy`              | Builds SSR output and publishes through Wrangler   |
+| Prepare Nuxt types           | `yarn postinstall`         | Also runs automatically after installation         |
+| Profile a build              | `yarn profile`             | Use when profiling is part of the task             |
 
 There is no `test` script in the package file.
 `format` and `format:check` check application source and locale JSON; Markdown and root configuration files need an explicit file check.
@@ -74,6 +75,7 @@ This table groups every direct entry by responsibility.
 | `@nuxt/eslint`, `eslint`, `eslint-config-prettier`, `eslint-plugin-prettier`, `prettier` | Linting and formatting configuration/tooling                              |
 | `typescript`, `vue-tsc`, `@types/node`                                                   | Nuxt, Vue and Node API declarations and type checking                     |
 | `sass`                                                                                   | SCSS compilation                                                          |
+| `wrangler`                                                                               | Cloudflare Workers local preview and deployment                           |
 
 Check runtime API availability against Node 24 independently of the declaration package version.
 Nuxt Fonts resolves the two configured families through its Google provider and serves the downloaded files locally.

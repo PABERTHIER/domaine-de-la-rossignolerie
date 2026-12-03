@@ -6,7 +6,7 @@ Use the [SEO skill](../skills/seo/SKILL.md) for a scoped implementation or revie
 
 ## URL Identity And Language
 
-The supplied public domain is `https://domainedelarossignolerie.vercel.app`.
+The current public deployment is `https://domaine-de-la-rossignolerie.pierreantoinebrt.workers.dev`.
 Use the full name Domaine de la Rossignolerie rather than truncated title variants.
 Verify the chosen canonical origin and deployment configuration before publication.
 
@@ -125,7 +125,7 @@ Keep unverified hours and identifiers out of structured claims.
 Evaluate optional module features against actual requirements.
 Do not enable generated sharing services, AI publishing endpoints, analytics or asset-retention features merely because a bundle includes them.
 An AI development configuration is not a business content-use or publishing policy.
-Vercel is the supplied hosting target; this does not establish an account connection, deployment or runtime verification.
+Cloudflare Workers is the hosting target; repository configuration alone does not establish account access or runtime verification.
 Keep SSR, form processing and the chosen output compatible.
 
 ## Configuration Ownership
@@ -135,16 +135,16 @@ French and English use `prefix`, with browser/cookie language detection at `/` o
 The configured language tags are `fr-FR` and `en-US`, loaded from their corresponding locale files.
 The site name and supplied Instagram destination come from shared [site data](../../app/data/site.ts).
 
-| Concern                | Configured behavior                                                                                               |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Development origin     | `http://localhost:3000`                                                                                           |
-| Preview origin         | HTTPS `VERCEL_URL` when provided outside production                                                               |
-| Production-mode origin | `https://domainedelarossignolerie.vercel.app`, overridable by build-time `NUXT_SITE_URL`                          |
-| Indexing               | Enabled in production and local production builds; disabled in development and non-production Vercel environments |
-| Alias                  | Recorded source paths permanently redirect to French pages through server middleware                              |
-| Sitemap                | Explicit indexable registry entries, expanded into French/English; no synthetic modification dates                |
-| Structured identity    | Organization name, resolved URL and supplied Instagram profile                                                    |
-| Optional services      | AI publishing, Skew Protection and generated OG images disabled                                                   |
+| Concern                | Configured behavior                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Development origin     | `http://localhost:3000`                                                                                       |
+| Preview origin         | Optional build-time `NUXT_SITE_URL`, otherwise the current Workers URL                                        |
+| Production-mode origin | `https://domaine-de-la-rossignolerie.pierreantoinebrt.workers.dev`, overridable by build-time `NUXT_SITE_URL` |
+| Indexing               | Enabled in production and local production builds; disabled in development and preview builds                 |
+| Alias                  | Recorded source paths permanently redirect to French pages through server middleware                          |
+| Sitemap                | Explicit indexable registry entries, expanded into French/English; no synthetic modification dates            |
+| Structured identity    | Organization name, resolved URL and supplied Instagram profile                                                |
+| Optional services      | AI publishing, Skew Protection and generated OG images disabled                                               |
 
 The [typed page registry](../../app/data/seo.ts) contains actual pages only and owns their shared paths, schema types, representative image and sitemap images.
 The helper resolves registered paths with `localePath()`.
@@ -155,6 +155,12 @@ Do not interpret these configuration choices as verified page output, a deployme
 Use [README.md](../../README.md#configuration-and-ci) for the root configuration and CI map.
 Nuxt Fonts resolves configured families at build time and emits local font URLs; verify those requests in the selected output.
 On a Windows network with an organizational certificate chain, use Node 24's trusted system-CA support when needed rather than disabling TLS verification.
+
+Production uses defaults; mark preview builds with build-time `NUXT_SITE_ENV=preview` to disable indexing.
+Branch names do not select the environment automatically.
+`NUXT_SITE_URL` is optional for both production and previews, falling back to the current Workers URL.
+Set a trusted preview-specific origin when metadata should use the preview URL; do not derive identity from request headers or use a production artifact's version URL as a separately configured preview.
+Rebuild after changing these values so every metadata owner agrees.
 
 ## Robots And Sitemaps
 

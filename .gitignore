@@ -4,6 +4,7 @@
 .nuxt
 .nitro
 .vercel
+.wrangler
 .cache
 dist
 
@@ -24,3 +25,4 @@ logs
 .env
 .env.*
 !.env.example
+.dev.vars*
