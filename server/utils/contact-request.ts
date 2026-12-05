@@ -2,9 +2,9 @@ import { isIP } from 'node:net'
 import { getRequestHeader, setResponseHeader, setResponseStatus } from 'h3'
 import type { H3Event } from 'h3'
 import { ContactError } from './contact'
-import type { ContactConfiguration } from './contact'
+import { maxContactBodyBytes, readContactStream } from './contact-body'
 
-const maxBodyBytes = 24_000
+const maxBodyBytes = maxContactBodyBytes
 const bodyTimeoutMs = 5000
 
 export function contactResponseHeaders(event: H3Event) {
@@ -41,12 +41,10 @@ export function checkContactRequest(event: H3Event, origin: string) {
   }
 }
 
-export function contactClientIp(event: H3Event, config: ContactConfiguration) {
-  // Forwarding headers are trusted only in explicitly selected Vercel mode
-  const ip =
-    config.ipSource === 'vercel'
-      ? getRequestHeader(event, 'x-vercel-forwarded-for')
-      : event.node.req.socket.remoteAddress
+export function contactClientIp(event: H3Event) {
+  // Only the original Cloudflare request supplies the trusted edge IP header
+  const request = event.context.cloudflare?.request as Request | undefined
+  const ip = request?.headers.get('cf-connecting-ip')
 
   if (!ip || !isIP(ip)) {
     throw new ContactError(503, 'unavailable')
@@ -63,16 +61,22 @@ export async function readContactBody(event: H3Event): Promise<unknown> {
     body?: unknown
   }
 
-  const provided = buffered.rawBody ?? buffered.body
+  const provided =
+    event.web?.request?.body ??
+    event._requestBody ??
+    buffered.rawBody ??
+    buffered.body
   let body: Buffer
 
   // Some Node adapters provide the raw body before invoking Nitro
   if (provided !== undefined) {
-    if (!Buffer.isBuffer(provided) && typeof provided !== 'string') {
+    if (provided instanceof ReadableStream) {
+      body = Buffer.from(await readContactStream(provided))
+    } else if (Buffer.isBuffer(provided) || typeof provided === 'string') {
+      body = Buffer.isBuffer(provided) ? provided : Buffer.from(provided)
+    } else {
       throw new ContactError(400, 'invalid')
     }
-
-    body = Buffer.isBuffer(provided) ? provided : Buffer.from(provided)
 
     if (body.length > maxBodyBytes) {
       throw new ContactError(413, 'invalid')

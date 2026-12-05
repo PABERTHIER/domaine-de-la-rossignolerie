@@ -9,9 +9,19 @@
   "vars": {
     "NUXT_CONTACT_ENABLED": "false",
   },
+  "send_email": [{ "name": "CONTACT_EMAIL" }],
+  "durable_objects": {
+    "bindings": [{ "name": "CONTACT_GATE", "class_name": "ContactGate" }],
+  },
+  "migrations": [
+    { "tag": "contact-gate-v1", "new_sqlite_classes": ["ContactGate"] },
+  ],
   "previews": {
     "vars": {
       "NUXT_CONTACT_ENABLED": "false",
+    },
+    "durable_objects": {
+      "bindings": [{ "name": "CONTACT_GATE", "class_name": "ContactGate" }],
     },
   },
 }

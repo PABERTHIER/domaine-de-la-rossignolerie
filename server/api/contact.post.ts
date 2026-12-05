@@ -3,9 +3,9 @@ import { useRuntimeConfig } from 'nitropack/runtime'
 import {
   ContactError,
   contactConfiguration,
-  deliverEnquiry,
   validateEnquiry,
 } from '../utils/contact'
+import { contactBindings, deliverEnquiry } from '../utils/contact-cloudflare'
 import { limitContactRequest } from '../utils/contact-rate-limit'
 import {
   checkContactRequest,
@@ -24,16 +24,17 @@ export default defineEventHandler(async event => {
     checkContactRequest(event, runtime.contact.origin)
 
     const config = contactConfiguration(runtime.contact)
+    const bindings = contactBindings(event)
 
-    if (!config) {
+    if (!config || !bindings) {
       throw new ContactError(503, 'unavailable')
     }
 
-    await limitContactRequest(contactClientIp(event, config), config)
+    await limitContactRequest(contactClientIp(event), config, bindings)
 
     const enquiry = validateEnquiry(await readContactBody(event))
 
-    return await deliverEnquiry(enquiry, config)
+    return await deliverEnquiry(enquiry, config, bindings)
   } catch (error) {
     return contactFailure(event, error)
   }

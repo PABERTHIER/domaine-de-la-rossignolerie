@@ -205,11 +205,11 @@
         "title": "Confidentialité",
         "enquiries": {
           "title": "Demandes de contact",
-          "body": "Le traitement de contact prévu permet au domaine de répondre à vos demandes. L'adresse e-mail et le message sont obligatoires ; le nom et le téléphone sont facultatifs. Lorsqu'il est activé et configuré, le service transmet ces informations par Resend au destinataire choisi par le domaine, avec un identifiant technique pour limiter les envois en double. L'envoi est désactivé par défaut. Vous pouvez aussi contacter directement le domaine par e-mail ou par téléphone."
+          "body": "Le formulaire permet au domaine de répondre à vos demandes. L'adresse e-mail et le message sont obligatoires ; le nom et le téléphone sont facultatifs. Lorsqu'il est activé et configuré, le service transmet ces informations au destinataire choisi par le domaine par Cloudflare Email Service. Le message est envoyé depuis une adresse du domaine ; votre adresse e-mail permet au domaine de vous répondre. L'envoi est désactivé par défaut. Vous pouvez aussi contacter directement le domaine par e-mail ou par téléphone."
         },
         "protection": {
           "title": "Protection contre les abus",
-          "body": "Le serveur utilise l'adresse IP de la connexion pour limiter les demandes. Les compteurs partagés dans Upstash Redis contiennent des identifiants calculés à partir de cette adresse et de l'origine du site, sans adresse IP en clair ni contenu de demande. Le compteur lié à l'adresse IP expire après 15 minutes ; les compteurs globaux expirent après une heure et 24 heures. L'application n'ajoute ni journal des messages, ni base de données des demandes. Ces délais ne décrivent pas la conservation des journaux ou sauvegardes des prestataires."
+          "body": "Le serveur utilise l'adresse IP fournie par Cloudflare pour limiter les demandes. Un Durable Object Cloudflare conserve des compteurs et des identifiants calculés par HMAC, sans adresse IP en clair ni contenu de demande. Les limites s'appliquent sur 15 minutes par adresse IP, une heure et 24 heures pour l'ensemble du site. Des empreintes techniques et un état d'envoi sont conservés pendant 24 heures pour limiter les doublons, y compris lorsque l'envoi ne peut pas être confirmé. Les entrées expirées sont nettoyées périodiquement. L'application n'enregistre pas le contenu des messages. Ces délais ne décrivent pas la conservation des journaux, sauvegardes ou e-mails chez les prestataires."
         },
         "review": {
           "title": "Informations à confirmer",
