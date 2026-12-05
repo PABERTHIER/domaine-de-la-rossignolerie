@@ -205,11 +205,11 @@
         "title": "Privacy",
         "enquiries": {
           "title": "Contact inquiries",
-          "body": "The intended contact processing allows the estate to respond to your inquiries. Email and message are required; name and phone number are optional. When enabled and configured, the service sends this information through Resend to the recipient selected by the estate, with a technical identifier to limit duplicate sends. Sending is disabled by default. You can also contact the estate directly by email or phone."
+          "body": "The form allows the estate to respond to your inquiries. Email and message are required; name and phone number are optional. When enabled and configured, the service sends this information to the recipient selected by the estate through Cloudflare Email Service. The message is sent from an estate address; your email address lets the estate reply to you. Sending is disabled by default. You can also contact the estate directly by email or phone."
         },
         "protection": {
           "title": "Abuse protection",
-          "body": "The server uses the connection's IP address to limit requests. Shared counters in Upstash Redis contain identifiers calculated from that address and the website origin, without a plain IP address or inquiry content. The IP-related counter expires after 15 minutes; aggregate counters expire after one hour and 24 hours. The application adds no message log or inquiry database. These periods do not describe how long providers retain logs or backups."
+          "body": "The server uses the IP address supplied by Cloudflare to limit requests. A Cloudflare Durable Object stores counters and HMAC-derived identifiers, without a plain IP address or inquiry content. Limits apply over 15 minutes per IP address, and one hour and 24 hours for the whole site. Technical fingerprints and delivery state are retained for 24 hours to limit duplicate sends, including when sending cannot be confirmed. Expired entries are cleaned up periodically. The application does not store message content. These periods do not describe how long providers retain logs, backups, or emails."
         },
         "review": {
           "title": "Details to confirm",

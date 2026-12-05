@@ -43,6 +43,7 @@ Keep dependency changes within scope and let Yarn maintain [yarn.lock](yarn.lock
 | Check formatting             | `yarn format:check`        | Application Vue, TypeScript, SCSS and locale JSON  |
 | Format application files     | `yarn format`              | Prefer changed-file scope for small edits          |
 | Check types                  | `yarn typecheck`           | Nuxt and Vue TypeScript checks                     |
+| Check contact processing     | `yarn test:contact`        | Isolated SQLite and mocked email delivery          |
 | Lint                         | `yarn lint`                | ESLint with its Prettier integration               |
 | Fix lint findings            | `yarn lint:fix`            | Review fixes and keep them within scope            |
 | Build production output      | `yarn build`               | Check SSR and runtime configuration                |
@@ -102,6 +103,8 @@ server/middleware/legacy-redirects.ts # Permanent redirects for recorded aliases
 server/plugins/error-robots.ts        # Noindex headers for HTTP error responses
 server/api/                           # Contact submission and configuration-readiness endpoints
 server/utils/                         # Contact validation, delivery, request limits and shared abuse controls
+server/durable/contact-gate.ts        # Shared contact counters and delivery reservations
+server/worker.ts                      # Workers entry, bounded contact body and Durable Object export
 ```
 
 | Concern                 | Owner                                                                                                     | Contract                                                                                                               |
@@ -374,7 +377,7 @@ Keep historical work logs and completed-check claims out of durable instructions
 
 Run checks appropriate to the actual change and current tooling.
 For application/configuration changes, run `yarn format:check`, `yarn typecheck`, `yarn lint` and the relevant production build.
-The [CI workflow](.github/workflows/ci.yml) installs dependencies immutably and runs lint; its build-named job does not run the production build or generation.
+The [CI workflow](.github/workflows/ci.yml) installs dependencies immutably and runs lint and mocked contact tests; its build-named job does not run the production build or generation.
 Run Nuxt type preparation and lint sequentially when they share generated configuration.
 Inspect both SSR and client navigation when changing translated state or head metadata.
 For navigation integrations, check saved-position priority, delayed content height, malformed hashes, nested overlay release and interruption by user input or a newer route.

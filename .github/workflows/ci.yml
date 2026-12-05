@@ -43,3 +43,6 @@ jobs:
       # Step 7: Run linter
       - name: 🔍 Run linter
         run: yarn lint
+
+      - name: 🔨 Check contact processing with mocked delivery
+        run: yarn test:contact

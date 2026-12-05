@@ -1,10 +1,16 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { appendFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { pageSeo, robotsContent } from './app/data/seo'
 import type { PageSeoDefinition } from './app/types/seo'
-import { externalLinks, siteName, socialLinks } from './app/data/site'
+import {
+  contactEmail,
+  externalLinks,
+  siteName,
+  socialLinks,
+} from './app/data/site'
 
 const development = process.env.NODE_ENV === 'development'
 
@@ -60,7 +66,9 @@ export default defineNuxtConfig({
     transpile: [],
   },
   nitro: {
-    preset: 'cloudflare_module',
+    // Nuxt's bindings proxy cannot run same-Worker Durable Objects; preview uses Wrangler
+    // The development plugin runs ContactGate separately from Nuxt's Node server
+    preset: development ? 'nitro-dev' : 'cloudflare_module',
     cloudflare: {
       deployConfig: true,
       nodeCompat: true,
@@ -68,9 +76,32 @@ export default defineNuxtConfig({
   },
   hooks: {
     'nitro:init'(nitro) {
+      if (nitro.options.dev) {
+        // These Worker sources are compiled by Wrangler, outside Nitro's module graph
+        nitro.options.devServer.watch.push(
+          fileURLToPath(new URL('./server/durable', import.meta.url)),
+          fileURLToPath(
+            new URL('./server/dev/contact-worker.ts', import.meta.url)
+          )
+        )
+
+        nitro.options.plugins.push(
+          fileURLToPath(
+            new URL('./server/dev/contact-plugin.ts', import.meta.url)
+          )
+        )
+
+        return
+      }
+
       if (nitro.options.preset !== 'cloudflare-module') {
         return
       }
+
+      // Extend the Workers entry only; Nuxt dev and other build targets keep theirs
+      nitro.options.entry = fileURLToPath(
+        new URL('./server/worker.ts', import.meta.url)
+      )
 
       nitro.hooks.hook('compiled', async () => {
         // Nitro 2 emits overlapping cache rules; Cloudflare combines them
@@ -110,14 +141,11 @@ export default defineNuxtConfig({
   runtimeConfig: {
     contact: {
       enabled: false,
+      devRemote: false,
       origin: siteUrl,
-      apiKey: '',
-      from: '',
-      to: '',
-      ipSource: 'vercel',
+      from: 'site@domainedelarossignolerie.com',
+      to: contactEmail,
       rateLimitSecret: '',
-      redisUrl: '',
-      redisToken: '',
     },
     public: {
       i18n: {

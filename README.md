@@ -55,6 +55,10 @@ Start development, normally on `http://localhost:3000`:
 yarn dev
 ```
 
+Development loads `.env`, then the optional ignored `.dev.vars` overrides.
+The contact form can run with simulated or explicitly enabled real email delivery during `yarn dev`, without a production build.
+See [local contact testing](.agents/docs/contact-processing.md#local-verification-and-policy-review) for configuration and sending-domain requirements.
+
 ### Production
 
 Build SSR output:
@@ -75,6 +79,7 @@ yarn preview
 | `yarn format:check` | Check application Vue, TypeScript, SCSS and locale JSON formatting         |
 | `yarn format`       | Format application/locale files; prefer changed-file scope for small edits |
 | `yarn typecheck`    | Check Nuxt and Vue types                                                   |
+| `yarn test:contact` | Check contact validation, shared protection and delivery using mocks       |
 | `yarn lint`         | Run ESLint with its Prettier integration                                   |
 | `yarn lint:fix`     | Apply lint fixes and review the result                                     |
 | `yarn build`        | Build production Nuxt SSR output                                           |
@@ -130,7 +135,7 @@ Rendered heading/body rules select the families; inspect computed styles and act
 | [Plugins](app/plugins/), [router options](app/router.options.ts)  | Lenis, overlay coordination, completed focus and pointer/keyboard modality                   |
 | [Server legacy middleware](server/middleware/legacy-redirects.ts) | Permanent redirects from recorded source URLs to French pages                                |
 | [Error response plugin](server/plugins/error-robots.ts)           | Non-indexable HTTP error responses, including JSON errors                                    |
-| [Contact API](server/api/), [utilities](server/utils/)            | Private mail delivery, request validation and shared Redis abuse protection                  |
+| [Contact API](server/api/), [utilities](server/utils/)            | Native Cloudflare email, request validation, shared limits and duplicate protection          |
 | [Locale files](i18n/locales/)                                     | Matching `fr-FR.json` and `en-US.json` message ownership                                     |
 | [Public files](public/)                                           | Estate imagery, favicon, licenses and authored crawler policy                                |
 | [Nuxt configuration](nuxt.config.ts)                              | Modules, fonts, stylesheet injection, origins, sitemap and organization schema               |
@@ -219,19 +224,22 @@ See [SEO guidance](.agents/docs/SEO.md) for metadata, environment and crawler ch
 
 ## Configuration And CI
 
-The [contact setup and processing guide](.agents/docs/contact-processing.md) covers Resend, shared Upstash Redis protection, private environment variables, API contracts and policy facts to confirm.
+The [contact setup and processing guide](.agents/docs/contact-processing.md) covers Cloudflare email/domain setup, Durable Object protection, private environment variables, API contracts and policy facts to confirm.
+The recommended sender is `site@domainedelarossignolerie.com`; the visitor's mandatory email is used as Reply-To.
+The website can remain on its Workers URL while the separate sending domain is onboarded in the Worker's Cloudflare account.
+Configure the sending domain, recipient and private HMAC secret through that guide before enabling production delivery.
 The contact API is disabled by default; configuration readiness does not establish provider health or inbox delivery.
 
-| Location                                                                                           | Responsibility                                                        |
-| -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [package.json](package.json), [yarn.lock](yarn.lock), [.yarnrc.yml](.yarnrc.yml)                   | Commands, declared/resolved dependencies and package-manager settings |
-| [tsconfig.json](tsconfig.json)                                                                     | Strict TypeScript compiler options                                    |
-| [eslint.config.mjs](eslint.config.mjs), [.prettierrc](.prettierrc), [.editorconfig](.editorconfig) | Linting, formatting and file conventions                              |
-| [CI workflow](.github/workflows/ci.yml)                                                            | Node 24, pinned Yarn, immutable installation and lint                 |
-| [Editor settings](.vscode/settings.json)                                                           | ESLint save actions and French-source localization assistance         |
+| Location                                                                                           | Responsibility                                                               |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [package.json](package.json), [yarn.lock](yarn.lock), [.yarnrc.yml](.yarnrc.yml)                   | Commands, declared/resolved dependencies and package-manager settings        |
+| [tsconfig.json](tsconfig.json)                                                                     | Strict TypeScript compiler options                                           |
+| [eslint.config.mjs](eslint.config.mjs), [.prettierrc](.prettierrc), [.editorconfig](.editorconfig) | Linting, formatting and file conventions                                     |
+| [CI workflow](.github/workflows/ci.yml)                                                            | Node 24, pinned Yarn, immutable installation, lint and mocked contact checks |
+| [Editor settings](.vscode/settings.json)                                                           | ESLint save actions and French-source localization assistance                |
 
 CI uses the same Yarn pin as the manifest.
-Its build-named job installs dependencies and runs lint; it does not replace local type, production-build or generation checks.
+Its build-named job installs dependencies and runs lint and mocked contact tests; it does not replace local type, production-build or generation checks.
 For shared behavior, inspect the different consumers and direct/client navigation in both locales.
 For presentation changes, include keyboard, touch, short screens, enlarged text and reduced motion.
 Report unavailable deployment, crawler, real-device and assistive-technology coverage instead of treating a build as a full-site audit.
