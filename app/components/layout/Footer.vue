@@ -90,7 +90,7 @@ const policies = ['legal', 'cookies', 'privacy'] as const
 
 <style lang="scss" scoped>
 .site-footer {
-  padding: 0 $page-gutter calc(#{$space-16} + env(safe-area-inset-bottom, 0px));
+  padding: 0 $page-gutter max(#{$space-16}, env(safe-area-inset-bottom, 0px));
   padding-inline: calc(#{$page-gutter} + env(safe-area-inset-left, 0px))
     calc(#{$page-gutter} + env(safe-area-inset-right, 0px));
   font-size: 0.875rem;
