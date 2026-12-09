@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { appendFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { createResolver } from 'nuxt/kit'
 
 import { pageSeo, robotsContent } from './app/data/seo'
 import type { PageSeoDefinition } from './app/types/seo'
@@ -11,6 +11,8 @@ import {
   siteName,
   socialLinks,
 } from './app/data/site'
+
+const { resolve } = createResolver(import.meta.url)
 
 const development = process.env.NODE_ENV === 'development'
 
@@ -79,17 +81,12 @@ export default defineNuxtConfig({
       if (nitro.options.dev) {
         // These Worker sources are compiled by Wrangler, outside Nitro's module graph
         nitro.options.devServer.watch.push(
-          fileURLToPath(new URL('./server/durable', import.meta.url)),
-          fileURLToPath(
-            new URL('./server/dev/contact-worker.ts', import.meta.url)
-          )
+          resolve('./server/durable'),
+          resolve('./server/dev/contact-worker.ts')
         )
 
-        nitro.options.plugins.push(
-          fileURLToPath(
-            new URL('./server/dev/contact-plugin.ts', import.meta.url)
-          )
-        )
+        // Nitro embeds plugin paths in imports; its resolver requires forward slashes
+        nitro.options.plugins.push(resolve('./server/dev/contact-plugin.ts'))
 
         return
       }
@@ -99,9 +96,7 @@ export default defineNuxtConfig({
       }
 
       // Extend the Workers entry only; Nuxt dev and other build targets keep theirs
-      nitro.options.entry = fileURLToPath(
-        new URL('./server/worker.ts', import.meta.url)
-      )
+      nitro.options.entry = resolve('./server/worker.ts')
 
       nitro.hooks.hook('compiled', async () => {
         // Nitro 2 emits overlapping cache rules; Cloudflare combines them

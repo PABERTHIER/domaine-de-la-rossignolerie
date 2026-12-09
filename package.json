@@ -16,7 +16,7 @@
     "lint:fix": "eslint . --fix",
     "profile": "nuxt build --profile",
     "typecheck": "nuxt typecheck",
-    "test:contact": "node --test tests/contact.test.mjs",
+    "test:contact": "node --test tests/contact.test.mjs tests/nitro-paths.test.mjs",
     "format": "prettier --write \"app/**/*.{vue,ts,scss}\" \"i18n/locales/*.json\"",
     "format:check": "prettier --check \"app/**/*.{vue,ts,scss}\" \"i18n/locales/*.json\""
   },
