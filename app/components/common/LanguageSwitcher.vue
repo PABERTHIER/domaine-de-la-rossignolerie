@@ -29,9 +29,13 @@
             :to="item.destination"
             :lang="item.language"
             :hreflang="item.language"
+            :aria-label="item.name"
             :aria-current="item.code === locale ? 'true' : undefined"
             @click="closeMenu(true)">
-            {{ item.name }}
+            <span class="lang-switcher__name">{{ item.name }}</span>
+            <span class="lang-switcher__code" aria-hidden="true">
+              {{ item.code.toUpperCase() }}
+            </span>
             <Icon
               class="lang-switcher__check"
               name="lucide:check"
@@ -52,7 +56,7 @@ const router = useRouter()
 const root = useTemplateRef('root')
 const trigger = useTemplateRef('trigger')
 const mounted = ref(false)
-const compact = useNativeMediaQuery('(max-width: 640px)')
+const compact = useNativeMediaQuery('(max-width: 768px)')
 
 const currentLocale = computed(() =>
   locales.value.find(item => item.code === locale.value)
@@ -209,9 +213,9 @@ onBeforeUnmount(() => {
     position: absolute;
     z-index: 1;
     top: calc(100% + #{$space-4});
-    right: 0;
+    right: -1px;
     width: max-content;
-    min-width: min(10rem, calc(100vw - 2 * #{$page-gutter}));
+    min-width: min(9.6rem, calc(100vw - 2 * #{$page-gutter}));
     max-width: calc(100vw - 2 * #{$page-gutter});
     padding: $space-4;
     border: 1px solid $divider-color;
@@ -224,6 +228,10 @@ onBeforeUnmount(() => {
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  &__code {
+    display: none;
   }
 
   &__link {
@@ -264,24 +272,36 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (max-width: $breakpoint-mobile) {
+@media (max-width: $breakpoint-laptop) {
   .lang-switcher {
-    position: static;
-
     &__menu {
-      right: calc(#{$page-gutter} + env(safe-area-inset-right, 0px));
-      max-width: calc(
-        100% - 2 *
-          #{$page-gutter} - env(safe-area-inset-left, 0px) - env(
-            safe-area-inset-right,
-            0px
-          )
-      );
+      min-width: max(100%, 7.7rem);
     }
   }
+}
 
-  .lang-switcher__language-icon {
-    display: none;
+@media (max-width: $breakpoint-tablet) {
+  .lang-switcher {
+    &__language-icon {
+      display: none;
+    }
+
+    &__menu {
+      min-width: max(100%, 4.5rem);
+      right: -9px;
+    }
+
+    &__link {
+      gap: $space-8;
+    }
+
+    &__name {
+      display: none;
+    }
+
+    &__code {
+      display: inline;
+    }
   }
 }
 
