@@ -31,15 +31,15 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
-    "@types/node": "^26.6.6",
-    "eslint": "^10.13.0",
-    "eslint-config-prettier": "^10.1.8",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
-    "prettier": "^3.9.10",
-    "rolldown": "1.2.15",
-    "sass": "^1.106.1",
+    "prettier": "^3.10.3",
+    "rolldown": "1.2.19",
+    "sass": "^1.109.0",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.13",
-    "wrangler": "^4.169.1"
+    "vue-tsc": "^3.4.5",
+    "wrangler": "^4.177.0"
   }
 }
